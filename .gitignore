@@ -1,0 +1,39 @@
+# .NET / Visual Studio
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.DotSettings.user
+TestResults/
+coverage*.xml
+*.trx
+
+# Rider / VS Code
+.idea/
+.vscode/
+
+# MAUI / Mobile
+AppPackages/
+BundleArtifacts/
+artifacts/
+*.apk
+*.aab
+*.ipa
+*.msix
+
+# Local SQLite databases / exports created during testing
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+exports/
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Documentación y notas locales
+guias/

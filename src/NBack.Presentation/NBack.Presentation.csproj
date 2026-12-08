@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>preview</LangVersion>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\NBack.Core\NBack.Core.csproj" />
+    <ProjectReference Include="..\NBack.Audio\NBack.Audio.csproj" />
+    <ProjectReference Include="..\NBack.Data\NBack.Data.csproj" />
+  </ItemGroup>
+
+</Project>

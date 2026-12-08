@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/NBack.App/NBack.App.csproj" />
+    <Project Path="src/NBack.Audio/NBack.Audio.csproj" />
+    <Project Path="src/NBack.Core/NBack.Core.csproj" />
+    <Project Path="src/NBack.Data/NBack.Data.csproj" />
+    <Project Path="src/NBack.Presentation/NBack.Presentation.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/NBack.Tests/NBack.Tests.csproj" />
+  </Folder>
+</Solution>
