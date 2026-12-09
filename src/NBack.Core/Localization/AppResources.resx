@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TabTrain" xml:space="preserve"><value>Entrenar</value></data>
+  <data name="TabStats" xml:space="preserve"><value>Progreso</value></data>
+  <data name="TabSettings" xml:space="preserve"><value>Ajustes</value></data>
+  <data name="GreetingFormat" xml:space="preserve"><value>Hola, {0}</value></data>
+  <data name="StartButtonFormat" xml:space="preserve"><value>Iniciar {0} · {1}-Back</value></data>
+  <data name="GuidedWorkoutButtonFormat" xml:space="preserve"><value>▶ Sesión Diaria Guiada ({0} bloques · descansos de 15 s)</value></data>
+  <data name="DailyGoalSummaryFormat" xml:space="preserve"><value>{0} / {1} bloques hoy</value></data>
+  <data name="StreakSingleDay" xml:space="preserve"><value>1 día de racha</value></data>
+  <data name="StreakMultiDayFormat" xml:space="preserve"><value>{0} días de racha</value></data>
+  <data name="RecordFormat" xml:space="preserve"><value>Récord: {0}-Back</value></data>
+  <data name="ModalitySectionTitle" xml:space="preserve"><value>Modalidad N-Back</value></data>
+  <data name="ProtocolSectionTitle" xml:space="preserve"><value>Protocolo de Sesión</value></data>
+  <data name="PresetStandard" xml:space="preserve"><value>Estándar</value></data>
+  <data name="PresetLures" xml:space="preserve"><value>Lures (Trampas)</value></data>
+  <data name="PresetAutoSpeed" xml:space="preserve"><value>Auto-Velocidad</value></data>
+  <data name="PresetStandardDesc" xml:space="preserve"><value>Protocolo científico estándar Jaeggi (~30% coincidencias, dificultad adaptativa).</value></data>
+  <data name="PresetLuresDesc" xml:space="preserve"><value>Inyecta trampas N-1 y N+1 (15%) para entrenar control ejecutivo.</value></data>
+  <data name="PresetAutoSpeedDesc" xml:space="preserve"><value>Auto-Velocidad (ISI adaptativo): reduce la pausa automáticamente cuando superas 85%.</value></data>
+  <data name="TutorialCardTitle" xml:space="preserve"><value>¿Primera vez en Dual N-Back?</value></data>
+  <data name="TutorialCardSubtitle" xml:space="preserve"><value>Completa una práctica guiada de 1-Back en 45 segundos.</value></data>
+  <data name="TutorialButton" xml:space="preserve"><value>Tutorial</value></data>
+  <data name="PauseLabel" xml:space="preserve"><value>Pausar</value></data>
+  <data name="ResumeLabel" xml:space="preserve"><value>Reanudar</value></data>
+  <data name="GameKeyboardHint" xml:space="preserve"><value>Teclado: Espacio = Pausa · Esc = Salir</value></data>
+  <data name="StatsHeaderEyebrow" xml:space="preserve"><value>ANALÍTICA COGNITIVA</value></data>
+  <data name="StatsHeaderTitle" xml:space="preserve"><value>Progreso y Métricas</value></data>
+  <data name="SettingsHeaderEyebrow" xml:space="preserve"><value>CONFIGURACIÓN Y PERFILES</value></data>
+  <data name="SettingsHeaderTitle" xml:space="preserve"><value>Ajustes</value></data>
+  <data name="SettingsActiveProfile" xml:space="preserve"><value>Perfil Activo</value></data>
+  <data name="SettingsAudioSection" xml:space="preserve"><value>Audio y Estímulos Sonoros</value></data>
+  <data name="SettingsEngineSection" xml:space="preserve"><value>Reglas del Motor N-Back</value></data>
+  <data name="SettingsInputThemeSection" xml:space="preserve"><value>Atajos de Teclado, Idioma y Apariencia</value></data>
+  <data name="SettingsLanguageLabel" xml:space="preserve"><value>Idioma de interfaz</value></data>
+  <data name="SettingsSaveButton" xml:space="preserve"><value>Guardar Configuración</value></data>
+  <data name="SettingsSavedStatus" xml:space="preserve"><value>Configuración guardada correctamente.</value></data>
+  <data name="SettingsTestAudioButton" xml:space="preserve"><value>Probar Sonido del Pack</value></data>
+  <data name="SettingsCreateProfileButton" xml:space="preserve"><value>Crear</value></data>
+  <data name="SettingsEmptyProfileError" xml:space="preserve"><value>Escribe un nombre para el nuevo perfil.</value></data>
+  <data name="SettingsProfileCreatedFormat" xml:space="preserve"><value>Perfil '{0}' creado y activado.</value></data>
+  <data name="SettingsPlayingSampleFormat" xml:space="preserve"><value>Reproduciendo estímulo: {0}</value></data>
+  <data name="SummaryNextBlockFormat" xml:space="preserve"><value>Siguiente Bloque ({0}-Back)</value></data>
+  <data name="SummaryHomeButton" xml:space="preserve"><value>Inicio</value></data>
+  <data name="SummaryBackToStats" xml:space="preserve"><value>Volver a Progreso</value></data>
+  <data name="SummaryAccuracyLabel" xml:space="preserve"><value>Precisión Jaeggi</value></data>
+  <data name="SummaryDPrimeLabel" xml:space="preserve"><value>Sensibilidad d'</value></data>
+  <data name="SummaryReactionLabel" xml:space="preserve"><value>Reacción Media</value></data>
+  <data name="SummaryBreakdownTitle" xml:space="preserve"><value>Desglose por Modalidad</value></data>
+  <data name="SummaryTimelineTitle" xml:space="preserve"><value>Línea de Tiempo de Ensayos</value></data>
+</root>

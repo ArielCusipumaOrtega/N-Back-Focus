@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="TabTrain" xml:space="preserve"><value>Train</value></data>
+  <data name="TabStats" xml:space="preserve"><value>Progress</value></data>
+  <data name="TabSettings" xml:space="preserve"><value>Settings</value></data>
+  <data name="GreetingFormat" xml:space="preserve"><value>Hi, {0}</value></data>
+  <data name="StartButtonFormat" xml:space="preserve"><value>Start {0} · {1}-Back</value></data>
+  <data name="GuidedWorkoutButtonFormat" xml:space="preserve"><value>▶ Guided Daily Session ({0} blocks · 15s rests)</value></data>
+  <data name="DailyGoalSummaryFormat" xml:space="preserve"><value>{0} / {1} blocks today</value></data>
+  <data name="StreakSingleDay" xml:space="preserve"><value>1-day streak</value></data>
+  <data name="StreakMultiDayFormat" xml:space="preserve"><value>{0}-day streak</value></data>
+  <data name="RecordFormat" xml:space="preserve"><value>Best: {0}-Back</value></data>
+  <data name="ModalitySectionTitle" xml:space="preserve"><value>N-Back Mode</value></data>
+  <data name="ProtocolSectionTitle" xml:space="preserve"><value>Session Protocol</value></data>
+  <data name="PresetStandard" xml:space="preserve"><value>Standard</value></data>
+  <data name="PresetLures" xml:space="preserve"><value>Lures (Traps)</value></data>
+  <data name="PresetAutoSpeed" xml:space="preserve"><value>Auto-Speed</value></data>
+  <data name="PresetStandardDesc" xml:space="preserve"><value>Standard Jaeggi scientific protocol (~30% target matches, adaptive difficulty).</value></data>
+  <data name="PresetLuresDesc" xml:space="preserve"><value>Injects N-1 and N+1 lures (15%) to train executive interference control.</value></data>
+  <data name="PresetAutoSpeedDesc" xml:space="preserve"><value>Auto-Speed (adaptive ISI): automatically tightens pacing once you exceed 85%.</value></data>
+  <data name="TutorialCardTitle" xml:space="preserve"><value>New to Dual N-Back?</value></data>
+  <data name="TutorialCardSubtitle" xml:space="preserve"><value>Complete a guided 1-Back practice in 45 seconds.</value></data>
+  <data name="TutorialButton" xml:space="preserve"><value>Tutorial</value></data>
+  <data name="PauseLabel" xml:space="preserve"><value>Pause</value></data>
+  <data name="ResumeLabel" xml:space="preserve"><value>Resume</value></data>
+  <data name="GameKeyboardHint" xml:space="preserve"><value>Keyboard: Space = Pause · Esc = Exit</value></data>
+  <data name="StatsHeaderEyebrow" xml:space="preserve"><value>COGNITIVE ANALYTICS</value></data>
+  <data name="StatsHeaderTitle" xml:space="preserve"><value>Progress &amp; Metrics</value></data>
+  <data name="SettingsHeaderEyebrow" xml:space="preserve"><value>CONFIGURATION &amp; PROFILES</value></data>
+  <data name="SettingsHeaderTitle" xml:space="preserve"><value>Settings</value></data>
+  <data name="SettingsActiveProfile" xml:space="preserve"><value>Active Profile</value></data>
+  <data name="SettingsAudioSection" xml:space="preserve"><value>Audio &amp; Sound Stimuli</value></data>
+  <data name="SettingsEngineSection" xml:space="preserve"><value>N-Back Engine Rules</value></data>
+  <data name="SettingsInputThemeSection" xml:space="preserve"><value>Keyboard Shortcuts, Language &amp; Theme</value></data>
+  <data name="SettingsLanguageLabel" xml:space="preserve"><value>Interface language</value></data>
+  <data name="SettingsSaveButton" xml:space="preserve"><value>Save Settings</value></data>
+  <data name="SettingsSavedStatus" xml:space="preserve"><value>Settings saved successfully.</value></data>
+  <data name="SettingsTestAudioButton" xml:space="preserve"><value>Test Audio Pack</value></data>
+  <data name="SettingsCreateProfileButton" xml:space="preserve"><value>Create</value></data>
+  <data name="SettingsEmptyProfileError" xml:space="preserve"><value>Enter a name for the new profile.</value></data>
+  <data name="SettingsProfileCreatedFormat" xml:space="preserve"><value>Profile '{0}' created and activated.</value></data>
+  <data name="SettingsPlayingSampleFormat" xml:space="preserve"><value>Playing stimulus: {0}</value></data>
+  <data name="SummaryNextBlockFormat" xml:space="preserve"><value>Next Block ({0}-Back)</value></data>
+  <data name="SummaryHomeButton" xml:space="preserve"><value>Home</value></data>
+  <data name="SummaryBackToStats" xml:space="preserve"><value>Back to Progress</value></data>
+  <data name="SummaryAccuracyLabel" xml:space="preserve"><value>Jaeggi Accuracy</value></data>
+  <data name="SummaryDPrimeLabel" xml:space="preserve"><value>d' Sensitivity</value></data>
+  <data name="SummaryReactionLabel" xml:space="preserve"><value>Avg Reaction</value></data>
+  <data name="SummaryBreakdownTitle" xml:space="preserve"><value>Modality Breakdown</value></data>
+  <data name="SummaryTimelineTitle" xml:space="preserve"><value>Trial Timeline</value></data>
+</root>
