@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="NBack.App.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:views="clr-namespace:NBack.App.Views"
+    xmlns:loc="clr-namespace:NBack.Core.Localization;assembly=NBack.Core"
+    Title="N-Back Focus"
+    FlyoutBehavior="Disabled">
+
+    <TabBar>
+        <ShellContent
+            Title="{Binding Source={x:Static loc:LocalizedStrings.Current}, Path=TabTrain, x:DataType=loc:LocalizedStrings}"
+            Route="home"
+            ContentTemplate="{DataTemplate views:HomePage}" />
+
+        <ShellContent
+            Title="{Binding Source={x:Static loc:LocalizedStrings.Current}, Path=TabStats, x:DataType=loc:LocalizedStrings}"
+            Route="stats"
+            ContentTemplate="{DataTemplate views:StatsPage}" />
+
+        <ShellContent
+            Title="{Binding Source={x:Static loc:LocalizedStrings.Current}, Path=TabSettings, x:DataType=loc:LocalizedStrings}"
+            Route="settings"
+            ContentTemplate="{DataTemplate views:SettingsPage}" />
+    </TabBar>
+
+</Shell>
