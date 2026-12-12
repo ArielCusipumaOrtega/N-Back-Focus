@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="NBack.App.Views.TutorialPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Tutorial N-Back"
+    Shell.NavBarIsVisible="False"
+    Shell.TabBarIsVisible="False">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24,24" Spacing="16" MaximumWidthRequest="700" HorizontalOptions="Center">
+
+            <Label Text="GUÍA RÁPIDA · 45 SEGUNDOS" FontSize="12" CharacterSpacing="2" TextColor="{StaticResource AccentCyan}" FontAttributes="Bold" />
+            <Label Text="Cómo jugar Dual N-Back" Style="{StaticResource HeadlineLabel}" />
+
+            <Border Style="{StaticResource CardBorder}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="1. Dos canales al mismo tiempo" Style="{StaticResource SectionTitleLabel}" TextColor="{StaticResource AccentCyan}" />
+                    <Label Text="En cada paso verás iluminarse una casilla en la cuadrícula 3×3 y escucharás simultáneamente una letra (o tono)." />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource CardBorder}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="2. Compara con N pasos atrás" Style="{StaticResource SectionTitleLabel}" TextColor="{StaticResource AccentIndigo}" />
+                    <Label Text="• En 1-Back comparas con el estímulo inmediatamente anterior.&#x0a;• En 2-Back comparas con el estímulo de hace 2 pasos.&#x0a;• Mantén la mirada en la cruz central (+) para entrenar tu visión periférica." />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource CardBorder}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="3. Pulsa solo cuando haya coincidencia" Style="{StaticResource SectionTitleLabel}" TextColor="{StaticResource AccentEmerald}" />
+                    <Label Text="• Pulsa [A] (o Posición) si la casilla coincide con la de hace N pasos.&#x0a;• Pulsa [L] (o Audio) si el sonido coincide con el de hace N pasos.&#x0a;• Si coinciden ambos a la vez, pulsa los dos. Si no coincide ninguno, no pulses nada." />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource SubCardBorder}" Padding="16">
+                <Label Text="Dificultad adaptativa: Si logras ≥ 80% de precisión, subirás automáticamente a N+1. Si bajas de 50%, el motor ajustará a N-1 para mantenerte siempre en tu zona óptima de esfuerzo."
+                       Style="{StaticResource SecondaryLabel}" />
+            </Border>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12" Margin="0,8,0,20">
+                <Button Text="Volver" Clicked="OnBackClicked" Style="{StaticResource SecondaryButton}" />
+                <Button Grid.Column="1" Text="Probar Práctica 1-Back" Clicked="OnStartPracticeClicked" Style="{StaticResource PrimaryCtaButton}" />
+            </Grid>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

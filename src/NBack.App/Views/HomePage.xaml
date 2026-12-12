@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="NBack.App.Views.HomePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:NBack.Presentation.ViewModels;assembly=NBack.Presentation"
+    x:DataType="vm:HomeViewModel"
+    Title="{Binding L.TabTrain}"
+    Shell.NavBarIsVisible="False">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24,20" Spacing="18" MaximumWidthRequest="760" HorizontalOptions="Center">
+
+            <!-- Header -->
+            <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                <VerticalStackLayout Spacing="2">
+                    <Label Text="N-BACK FOCUS" FontSize="12" CharacterSpacing="2" TextColor="{StaticResource AccentCyan}" FontAttributes="Bold" />
+                    <Label Text="{Binding GreetingText}" Style="{StaticResource HeadlineLabel}" />
+                </VerticalStackLayout>
+                <Border Grid.Column="1" Style="{StaticResource SubCardBorder}" Padding="12,8" VerticalOptions="Center">
+                    <HorizontalStackLayout Spacing="6" VerticalOptions="Center">
+                        <Label Text="🔥" FontSize="16" VerticalOptions="Center" />
+                        <Label Text="{Binding StreakSummaryText}" FontAttributes="Bold" FontSize="13" VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+                </Border>
+            </Grid>
+
+            <!-- Hero Training Card -->
+            <Border Style="{StaticResource CardBorder}" Padding="22">
+                <VerticalStackLayout Spacing="16">
+                    <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="14">
+                        <VerticalStackLayout Spacing="4" VerticalOptions="Center">
+                            <Label Text="{Binding ModeTitle}" FontSize="14" TextColor="{StaticResource AccentCyan}" FontAttributes="Bold" />
+                            <HorizontalStackLayout Spacing="10" VerticalOptions="Center">
+                                <Label Text="{Binding CurrentNLevel, StringFormat='{0}-Back'}" FontSize="40" FontAttributes="Bold" />
+                                <Border Style="{StaticResource SubCardBorder}" Padding="8,4" VerticalOptions="Center">
+                                    <Label Text="{Binding RecordBadgeText}" FontSize="12" TextColor="{StaticResource AccentAmber}" />
+                                </Border>
+                            </HorizontalStackLayout>
+                            <HorizontalStackLayout Spacing="8" Margin="0,4,0,0">
+                                <Button Text="−" Command="{Binding AdjustNLevelCommand}" CommandParameter="-1" Style="{StaticResource SecondaryButton}" WidthRequest="40" HeightRequest="38" MinimumHeightRequest="38" Padding="0" FontSize="18" />
+                                <Button Text="+" Command="{Binding AdjustNLevelCommand}" CommandParameter="1" Style="{StaticResource SecondaryButton}" WidthRequest="40" HeightRequest="38" MinimumHeightRequest="38" Padding="0" FontSize="18" />
+                                <Label Text="{Binding DailyGoalSummary}" Style="{StaticResource MonoCaptionLabel}" VerticalOptions="Center" Margin="6,0,0,0" />
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+
+                        <!-- Anillo vectorial de Meta Diaria -->
+                        <GraphicsView
+                            x:Name="DailyGoalRingView"
+                            Grid.Column="2"
+                            WidthRequest="96"
+                            HeightRequest="96"
+                            VerticalOptions="Center" />
+                    </Grid>
+
+                    <!-- CTA Principal + Sesión Diaria Guiada -->
+                    <Button Text="{Binding StartButtonText}" Command="{Binding StartTrainingCommand}" Style="{StaticResource PrimaryCtaButton}" />
+                    <Button Text="{Binding GuidedWorkoutButtonText}" Command="{Binding StartGuidedWorkoutCommand}"
+                            Style="{StaticResource SecondaryButton}" BorderColor="{StaticResource AccentEmerald}" />
+
+                    <!-- KPIs rápidos -->
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+                        <Border Style="{StaticResource SubCardBorder}">
+                            <VerticalStackLayout Spacing="2" HorizontalOptions="Center">
+                                <Label Text="d' (7d)" Style="{StaticResource SecondaryLabel}" HorizontalTextAlignment="Center" />
+                                <Label Text="{Binding RecentDPrimeText}" Style="{StaticResource MetricValueLabel}" FontSize="20" TextColor="{StaticResource AccentCyan}" HorizontalTextAlignment="Center" />
+                            </VerticalStackLayout>
+                        </Border>
+                        <Border Grid.Column="1" Style="{StaticResource SubCardBorder}">
+                            <VerticalStackLayout Spacing="2" HorizontalOptions="Center">
+                                <Label Text="Precisión" Style="{StaticResource SecondaryLabel}" HorizontalTextAlignment="Center" />
+                                <Label Text="{Binding RecentAccuracyText}" Style="{StaticResource MetricValueLabel}" FontSize="20" TextColor="{StaticResource AccentEmerald}" HorizontalTextAlignment="Center" />
+                            </VerticalStackLayout>
+                        </Border>
+                        <Border Grid.Column="2" Style="{StaticResource SubCardBorder}">
+                            <VerticalStackLayout Spacing="2" HorizontalOptions="Center">
+                                <Label Text="Bloques" Style="{StaticResource SecondaryLabel}" HorizontalTextAlignment="Center" />
+                                <Label Text="{Binding TotalSessions}" Style="{StaticResource MetricValueLabel}" FontSize="20" TextColor="{StaticResource AccentIndigo}" HorizontalTextAlignment="Center" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Selector de Modalidad -->
+            <Border Style="{StaticResource CardBorder}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="{Binding L.ModalitySectionTitle}" Style="{StaticResource SectionTitleLabel}" />
+                    <FlexLayout Wrap="Wrap" JustifyContent="Start" AlignItems="Center">
+                        <Button Text="Dual (Núcleo)" Command="{Binding SelectModeCommand}" CommandParameter="Dual"
+                                Style="{StaticResource SecondaryButton}" Margin="0,0,8,8">
+                            <Button.Triggers>
+                                <DataTrigger TargetType="Button" Binding="{Binding IsDualSelected}" Value="True">
+                                    <Setter Property="BackgroundColor" Value="{StaticResource AccentCyan}" />
+                                    <Setter Property="TextColor" Value="#0B0F17" />
+                                </DataTrigger>
+                            </Button.Triggers>
+                        </Button>
+                        <Button Text="Single Posición" Command="{Binding SelectModeCommand}" CommandParameter="SinglePosition"
+                                Style="{StaticResource SecondaryButton}" Margin="0,0,8,8">
+                            <Button.Triggers>
+                                <DataTrigger TargetType="Button" Binding="{Binding IsSinglePosSelected}" Value="True">
+                                    <Setter Property="BackgroundColor" Value="{StaticResource AccentCyan}" />
+                                    <Setter Property="TextColor" Value="#0B0F17" />
+                                </DataTrigger>
+                            </Button.Triggers>
+                        </Button>
+                        <Button Text="Single Audio" Command="{Binding SelectModeCommand}" CommandParameter="SingleAudio"
+                                Style="{StaticResource SecondaryButton}" Margin="0,0,8,8">
+                            <Button.Triggers>
+                                <DataTrigger TargetType="Button" Binding="{Binding IsSingleAudioSelected}" Value="True">
+                                    <Setter Property="BackgroundColor" Value="{StaticResource AccentCyan}" />
+                                    <Setter Property="TextColor" Value="#0B0F17" />
+                                </DataTrigger>
+                            </Button.Triggers>
+                        </Button>
+                        <Button Text="Triple (+Color)" Command="{Binding SelectModeCommand}" CommandParameter="Triple"
+                                Style="{StaticResource SecondaryButton}" Margin="0,0,8,8">
+                            <Button.Triggers>
+                                <DataTrigger TargetType="Button" Binding="{Binding IsTripleSelected}" Value="True">
+                                    <Setter Property="BackgroundColor" Value="{StaticResource AccentIndigo}" />
+                                    <Setter Property="TextColor" Value="#FFFFFF" />
+                                </DataTrigger>
+                            </Button.Triggers>
+                        </Button>
+                        <Button Text="Quad (+Color +Forma)" Command="{Binding SelectModeCommand}" CommandParameter="Quad"
+                                Style="{StaticResource SecondaryButton}" Margin="0,0,8,8">
+                            <Button.Triggers>
+                                <DataTrigger TargetType="Button" Binding="{Binding IsQuadSelected}" Value="True">
+                                    <Setter Property="BackgroundColor" Value="{StaticResource AccentAmber}" />
+                                    <Setter Property="TextColor" Value="#0B0F17" />
+                                </DataTrigger>
+                            </Button.Triggers>
+                        </Button>
+                        <Button Text="Dual + Aritmética (∑)" Command="{Binding SelectModeCommand}" CommandParameter="DualArithmetic"
+                                Style="{StaticResource SecondaryButton}" Margin="0,0,8,8">
+                            <Button.Triggers>
+                                <DataTrigger TargetType="Button" Binding="{Binding IsDualArithmeticSelected}" Value="True">
+                                    <Setter Property="BackgroundColor" Value="{StaticResource AccentEmerald}" />
+                                    <Setter Property="TextColor" Value="#0B0F17" />
+                                </DataTrigger>
+                            </Button.Triggers>
+                        </Button>
+                    </FlexLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Selector de Protocolo -->
+            <Border Style="{StaticResource CardBorder}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="{Binding L.ProtocolSectionTitle}" Style="{StaticResource SectionTitleLabel}" />
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                        <Button Text="{Binding L.PresetStandard}" Command="{Binding SelectPresetCommand}" CommandParameter="0" Style="{StaticResource SecondaryButton}">
+                            <Button.Triggers>
+                                <DataTrigger TargetType="Button" Binding="{Binding SelectedPresetIndex}" Value="0">
+                                    <Setter Property="BorderColor" Value="{StaticResource AccentCyan}" />
+                                    <Setter Property="BorderWidth" Value="2" />
+                                </DataTrigger>
+                            </Button.Triggers>
+                        </Button>
+                        <Button Grid.Column="1" Text="{Binding L.PresetLures}" Command="{Binding SelectPresetCommand}" CommandParameter="1" Style="{StaticResource SecondaryButton}">
+                            <Button.Triggers>
+                                <DataTrigger TargetType="Button" Binding="{Binding SelectedPresetIndex}" Value="1">
+                                    <Setter Property="BorderColor" Value="{StaticResource AccentAmber}" />
+                                    <Setter Property="BorderWidth" Value="2" />
+                                </DataTrigger>
+                            </Button.Triggers>
+                        </Button>
+                        <Button Grid.Column="2" Text="{Binding L.PresetAutoSpeed}" Command="{Binding SelectPresetCommand}" CommandParameter="2" Style="{StaticResource SecondaryButton}">
+                            <Button.Triggers>
+                                <DataTrigger TargetType="Button" Binding="{Binding SelectedPresetIndex}" Value="2">
+                                    <Setter Property="BorderColor" Value="{StaticResource AccentRose}" />
+                                    <Setter Property="BorderWidth" Value="2" />
+                                </DataTrigger>
+                            </Button.Triggers>
+                        </Button>
+                    </Grid>
+                    <Label Text="{Binding PresetDescription}" Style="{StaticResource SecondaryLabel}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Tutorial rápido -->
+            <Border Style="{StaticResource SubCardBorder}" Padding="16">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                    <VerticalStackLayout Spacing="2" VerticalOptions="Center">
+                        <Label Text="{Binding L.TutorialCardTitle}" FontAttributes="Bold" FontSize="15" />
+                        <Label Text="{Binding L.TutorialCardSubtitle}" Style="{StaticResource SecondaryLabel}" />
+                    </VerticalStackLayout>
+                    <Button Grid.Column="1" Text="{Binding L.TutorialButton}" Command="{Binding OpenTutorialCommand}" Style="{StaticResource SecondaryButton}" VerticalOptions="Center" />
+                </Grid>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
