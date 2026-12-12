@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="NBack.App.Views.StatsPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:NBack.App.ViewModels"
+    x:DataType="vm:StatsViewModel"
+    Title="{Binding L.TabStats}"
+    Shell.NavBarIsVisible="False">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24,20" Spacing="16" MaximumWidthRequest="780" HorizontalOptions="Center">
+
+            <VerticalStackLayout Spacing="2">
+                <Label Text="{Binding L.StatsHeaderEyebrow}" FontSize="12" CharacterSpacing="2" TextColor="{StaticResource AccentCyan}" FontAttributes="Bold" />
+                <Label Text="{Binding L.StatsHeaderTitle}" Style="{StaticResource HeadlineLabel}" />
+            </VerticalStackLayout>
+
+            <!-- Filtros de modalidad -->
+            <FlexLayout Wrap="Wrap" JustifyContent="Start">
+                <Button Text="Todos" Command="{Binding SelectFilterCommand}" CommandParameter="0" Style="{StaticResource SecondaryButton}" Margin="0,0,8,8">
+                    <Button.Triggers>
+                        <DataTrigger TargetType="Button" Binding="{Binding SelectedFilterIndex}" Value="0">
+                            <Setter Property="BackgroundColor" Value="{StaticResource AccentCyan}" />
+                            <Setter Property="TextColor" Value="#0B0F17" />
+                        </DataTrigger>
+                    </Button.Triggers>
+                </Button>
+                <Button Text="Dual" Command="{Binding SelectFilterCommand}" CommandParameter="1" Style="{StaticResource SecondaryButton}" Margin="0,0,8,8">
+                    <Button.Triggers>
+                        <DataTrigger TargetType="Button" Binding="{Binding SelectedFilterIndex}" Value="1">
+                            <Setter Property="BackgroundColor" Value="{StaticResource AccentCyan}" />
+                            <Setter Property="TextColor" Value="#0B0F17" />
+                        </DataTrigger>
+                    </Button.Triggers>
+                </Button>
+                <Button Text="Triple" Command="{Binding SelectFilterCommand}" CommandParameter="2" Style="{StaticResource SecondaryButton}" Margin="0,0,8,8">
+                    <Button.Triggers>
+                        <DataTrigger TargetType="Button" Binding="{Binding SelectedFilterIndex}" Value="2">
+                            <Setter Property="BackgroundColor" Value="{StaticResource AccentIndigo}" />
+                            <Setter Property="TextColor" Value="#FFFFFF" />
+                        </DataTrigger>
+                    </Button.Triggers>
+                </Button>
+                <Button Text="Quad" Command="{Binding SelectFilterCommand}" CommandParameter="3" Style="{StaticResource SecondaryButton}" Margin="0,0,8,8">
+                    <Button.Triggers>
+                        <DataTrigger TargetType="Button" Binding="{Binding SelectedFilterIndex}" Value="3">
+                            <Setter Property="BackgroundColor" Value="{StaticResource AccentAmber}" />
+                            <Setter Property="TextColor" Value="#0B0F17" />
+                        </DataTrigger>
+                    </Button.Triggers>
+                </Button>
+                <Button Text="Aritmética" Command="{Binding SelectFilterCommand}" CommandParameter="5" Style="{StaticResource SecondaryButton}" Margin="0,0,8,8">
+                    <Button.Triggers>
+                        <DataTrigger TargetType="Button" Binding="{Binding SelectedFilterIndex}" Value="5">
+                            <Setter Property="BackgroundColor" Value="{StaticResource AccentEmerald}" />
+                            <Setter Property="TextColor" Value="#0B0F17" />
+                        </DataTrigger>
+                    </Button.Triggers>
+                </Button>
+            </FlexLayout>
+
+            <!-- KPIs -->
+            <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="10">
+                <Border Style="{StaticResource CardBorder}" Padding="12">
+                    <VerticalStackLayout Spacing="2" HorizontalOptions="Center">
+                        <Label Text="Máximo N" Style="{StaticResource SecondaryLabel}" HorizontalTextAlignment="Center" />
+                        <Label Text="{Binding PeakNText}" FontSize="20" FontAttributes="Bold" TextColor="{StaticResource AccentCyan}" HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Column="1" Style="{StaticResource CardBorder}" Padding="12">
+                    <VerticalStackLayout Spacing="2" HorizontalOptions="Center">
+                        <Label Text="d' Medio" Style="{StaticResource SecondaryLabel}" HorizontalTextAlignment="Center" />
+                        <Label Text="{Binding AvgDPrimeText}" FontSize="20" FontAttributes="Bold" TextColor="{StaticResource AccentIndigo}" HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Column="2" Style="{StaticResource CardBorder}" Padding="12">
+                    <VerticalStackLayout Spacing="2" HorizontalOptions="Center">
+                        <Label Text="Precisión" Style="{StaticResource SecondaryLabel}" HorizontalTextAlignment="Center" />
+                        <Label Text="{Binding AvgAccuracyText}" FontSize="20" FontAttributes="Bold" TextColor="{StaticResource AccentEmerald}" HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Column="3" Style="{StaticResource CardBorder}" Padding="12">
+                    <VerticalStackLayout Spacing="2" HorizontalOptions="Center">
+                        <Label Text="Mejor Racha" Style="{StaticResource SecondaryLabel}" HorizontalTextAlignment="Center" />
+                        <Label Text="{Binding LongestStreakText}" FontSize="20" FontAttributes="Bold" TextColor="{StaticResource AccentAmber}" HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <!-- Resistencia Global a Lures -->
+            <Border IsVisible="{Binding HasOverallLureMetrics}" Style="{StaticResource SubCardBorder}"
+                    Stroke="{StaticResource AccentAmber}" StrokeThickness="1" Padding="14">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                    <VerticalStackLayout Spacing="2" VerticalOptions="Center">
+                        <Label Text="⚡ Resistencia Global a Trampas (Lures N±1)" FontAttributes="Bold" FontSize="14" TextColor="{StaticResource AccentAmber}" />
+                        <Label Text="{Binding OverallLureDetailText}" Style="{StaticResource SecondaryLabel}" FontSize="12" />
+                    </VerticalStackLayout>
+                    <Label Grid.Column="1" Text="{Binding OverallLureRateText}" FontSize="22" FontAttributes="Bold"
+                           TextColor="{StaticResource AccentAmber}" VerticalOptions="Center" />
+                </Grid>
+            </Border>
+
+            <!-- Gráfica de evolución -->
+            <Border Style="{StaticResource CardBorder}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Evolución de Nivel N y Sensibilidad d'" Style="{StaticResource SectionTitleLabel}" />
+                    <GraphicsView x:Name="ProgressChartView" Drawable="{Binding ProgressDrawable}" HeightRequest="225"
+                                  StartInteraction="OnProgressChartTouch"
+                                  DragInteraction="OnProgressChartTouch"
+                                  MoveHoverInteraction="OnProgressChartHover"
+                                  EndHoverInteraction="OnProgressChartHoverEnd" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Mapa de Calor 90 días -->
+            <Border Style="{StaticResource CardBorder}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Constancia (Últimos 90 días)" Style="{StaticResource SectionTitleLabel}" />
+                    <GraphicsView x:Name="HeatmapView" Drawable="{Binding HeatmapDrawable}" HeightRequest="150"
+                                  StartInteraction="OnHeatmapTouch"
+                                  DragInteraction="OnHeatmapTouch"
+                                  MoveHoverInteraction="OnHeatmapHover"
+                                  EndHoverInteraction="OnHeatmapHoverEnd" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Exportación CSV / JSON e Importación -->
+            <Border Style="{StaticResource CardBorder}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Exportación Científica y Respaldo" Style="{StaticResource SectionTitleLabel}" />
+                    <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="10" RowSpacing="10">
+                        <Button Text="Exportar CSV" Command="{Binding ExportCsvCommand}" Style="{StaticResource SecondaryButton}" />
+                        <Button Grid.Column="1" Text="Respaldo JSON" Command="{Binding ExportJsonCommand}" Style="{StaticResource SecondaryButton}" />
+                        <Button Grid.Row="1" Text="Importar Respaldo JSON" Command="{Binding ImportJsonCommand}" Style="{StaticResource SecondaryButton}" />
+                        <Button Grid.Row="1" Grid.Column="1" Text="Compartir Último Archivo" Command="{Binding ShareLastExportCommand}"
+                                IsEnabled="{Binding HasLastExportFile}" Style="{StaticResource SecondaryButton}" />
+                    </Grid>
+                    <Label Text="{Binding ExportStatusText}" Style="{StaticResource SecondaryLabel}" FontSize="12" TextColor="{StaticResource AccentEmerald}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Logros -->
+            <Border Style="{StaticResource CardBorder}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Logros Cognitivos" Style="{StaticResource SectionTitleLabel}" />
+                    <FlexLayout BindableLayout.ItemsSource="{Binding Achievements}" Wrap="Wrap" JustifyContent="Start">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="vm:AchievementDisplayItem">
+                                <Border Style="{StaticResource SubCardBorder}" Stroke="{Binding BorderColor}"
+                                        Opacity="{Binding CardOpacity}" WidthRequest="210" Margin="0,0,10,10" Padding="12">
+                                    <HorizontalStackLayout Spacing="10">
+                                        <Label Text="{Binding Icon}" FontSize="22" VerticalOptions="Center" TextColor="{StaticResource AccentAmber}" />
+                                        <VerticalStackLayout Spacing="2" WidthRequest="145">
+                                            <Label Text="{Binding Title}" FontAttributes="Bold" FontSize="13" />
+                                            <Label Text="{Binding Description}" Style="{StaticResource SecondaryLabel}" FontSize="11" LineBreakMode="WordWrap" />
+                                        </VerticalStackLayout>
+                                    </HorizontalStackLayout>
+                                </Border>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </FlexLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Historial Reciente -->
+            <Border Style="{StaticResource CardBorder}" Margin="0,0,0,20">
+                <VerticalStackLayout Spacing="10">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="Sesiones Recientes" Style="{StaticResource SectionTitleLabel}" />
+                        <Label Grid.Column="1" Text="{Binding TotalSessionsText, StringFormat='{0} totales'}" Style="{StaticResource SecondaryLabel}" VerticalOptions="Center" />
+                    </Grid>
+                    <Label Text="Toca cualquier sesión para inspeccionar su desglose completo y línea de tiempo."
+                           Style="{StaticResource SecondaryLabel}" FontSize="11" />
+                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding RecentHistory}" Spacing="8">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="vm:HistoryRowDisplay">
+                                <Border Style="{StaticResource SubCardBorder}" Padding="12,10">
+                                    <Border.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="OnHistoryRowTapped" />
+                                    </Border.GestureRecognizers>
+                                    <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="12">
+                                        <Label Text="{Binding OutcomeGlyph}" TextColor="{Binding OutcomeColor}" FontSize="16" VerticalOptions="Center" />
+                                        <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                            <Label Text="{Binding ModeAndLevel}" FontAttributes="Bold" FontSize="14" />
+                                            <Label Text="{Binding MetricsLabel}" Style="{StaticResource SecondaryLabel}" FontSize="12" />
+                                        </VerticalStackLayout>
+                                        <Label Grid.Column="2" Text="{Binding DateLabel}" Style="{StaticResource SecondaryLabel}" FontSize="12" VerticalOptions="Center" />
+                                        <Label Grid.Column="3" Text="›" FontSize="20" TextColor="{StaticResource TextSecondaryDark}" VerticalOptions="Center" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

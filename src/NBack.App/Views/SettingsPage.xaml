@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="NBack.App.Views.SettingsPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:NBack.Presentation.ViewModels;assembly=NBack.Presentation"
+    xmlns:models="clr-namespace:NBack.Core.Models;assembly=NBack.Core"
+    x:DataType="vm:SettingsViewModel"
+    Title="{Binding L.TabSettings}"
+    Shell.NavBarIsVisible="False">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24,20" Spacing="16" MaximumWidthRequest="760" HorizontalOptions="Center">
+
+            <VerticalStackLayout Spacing="2">
+                <Label Text="{Binding L.SettingsHeaderEyebrow}" FontSize="12" CharacterSpacing="2" TextColor="{StaticResource AccentCyan}" FontAttributes="Bold" />
+                <Label Text="{Binding L.SettingsHeaderTitle}" Style="{StaticResource HeadlineLabel}" />
+            </VerticalStackLayout>
+
+            <!-- Perfiles -->
+            <Border Style="{StaticResource CardBorder}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="{Binding L.SettingsActiveProfile}" Style="{StaticResource SectionTitleLabel}" />
+                    <Picker Title="Seleccionar perfil"
+                            ItemsSource="{Binding Profiles}"
+                            ItemDisplayBinding="{Binding DisplayName, x:DataType=models:UserProfile}"
+                            SelectedItem="{Binding SelectedProfile}" />
+
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                        <Entry Placeholder="Nombre del nuevo perfil…" Text="{Binding NewProfileName}" />
+                        <Button Grid.Column="1" Text="{Binding L.SettingsCreateProfileButton}" Command="{Binding CreateProfileCommand}" Style="{StaticResource SecondaryButton}" />
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="{Binding DailyGoalBlocks, StringFormat='Meta diaria: {0} bloques'}" VerticalOptions="Center" />
+                        <Stepper Grid.Column="1" Minimum="1" Maximum="20" Increment="1" Value="{Binding DailyGoalBlocks}" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Audio -->
+            <Border Style="{StaticResource CardBorder}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="{Binding L.SettingsAudioSection}" Style="{StaticResource SectionTitleLabel}" />
+                    <Picker Title="Pack de audio" ItemsSource="{Binding AudioPackNames}" SelectedIndex="{Binding SelectedAudioPackIndex}" />
+
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="{Binding AudioVolume, StringFormat='Volumen: {0:P0}'}" Style="{StaticResource SecondaryLabel}" />
+                        <Slider Minimum="0" Maximum="1" Value="{Binding AudioVolume}" />
+                    </VerticalStackLayout>
+
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="Efectos sutiles (ticks y feedback)" VerticalOptions="Center" />
+                        <Switch Grid.Column="1" IsToggled="{Binding SoundEffectsEnabled}" />
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="Mostrar estímulo de audio en el centro (accesibilidad)" VerticalOptions="Center" />
+                        <Switch Grid.Column="1" IsToggled="{Binding VisualAudioOverlay}" />
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="Modo silencioso (sin voz/tonos, solo pista visual)" VerticalOptions="Center" />
+                        <Switch Grid.Column="1" IsToggled="{Binding MuteAudioStimuli}" />
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="Vibración háptica (móvil)" VerticalOptions="Center" />
+                        <Switch Grid.Column="1" IsToggled="{Binding HapticsEnabled}" />
+                    </Grid>
+
+                    <Button Text="{Binding L.SettingsTestAudioButton}" Command="{Binding TestAudioCommand}" Style="{StaticResource SecondaryButton}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Parámetros del Motor Cognitivo -->
+            <Border Style="{StaticResource CardBorder}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="{Binding L.SettingsEngineSection}" Style="{StaticResource SectionTitleLabel}" />
+
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="{Binding BaseTrials, StringFormat='Ensayos base por bloque: {0} (+N)'}" VerticalOptions="Center" />
+                        <Stepper Grid.Column="1" Minimum="10" Maximum="40" Increment="5" Value="{Binding BaseTrials}" />
+                    </Grid>
+
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="{Binding StimulusDurationMs, StringFormat='Duración estímulo visible: {0} ms'}" Style="{StaticResource SecondaryLabel}" />
+                        <Slider Minimum="250" Maximum="1200" Value="{Binding StimulusDurationMs}" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="{Binding InterStimulusMs, StringFormat='Pausa entre estímulos (ISI): {0} ms'}" Style="{StaticResource SecondaryLabel}" />
+                        <Slider Minimum="1200" Maximum="4000" Value="{Binding InterStimulusMs}" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="{Binding LureRatePercent, StringFormat='Trampas de interferencia (Lures N±1): {0}%'}" Style="{StaticResource SecondaryLabel}" />
+                        <Slider Minimum="0" Maximum="30" Value="{Binding LureRatePercent}" />
+                    </VerticalStackLayout>
+
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="Dificultad adaptativa automática (Jaeggi)" VerticalOptions="Center" />
+                        <Switch Grid.Column="1" IsToggled="{Binding AdaptiveEnabled}" />
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="Auto-Velocidad (ISI adaptativo según dominio)" VerticalOptions="Center" />
+                        <Switch Grid.Column="1" IsToggled="{Binding AdaptiveSpeedEnabled}" />
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="Feedback en tiempo real (desactivar = Modo Clínico)" VerticalOptions="Center" />
+                        <Switch Grid.Column="1" IsToggled="{Binding RealtimeFeedback}" />
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Text="Cuadrícula avanzada 4×4 (16 celdas)" VerticalOptions="Center" />
+                        <Switch Grid.Column="1" IsToggled="{Binding Grid4x4}" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Atajos de Teclado y Tema -->
+            <Border Style="{StaticResource CardBorder}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="{Binding L.SettingsInputThemeSection}" Style="{StaticResource SectionTitleLabel}" />
+                    <Grid ColumnDefinitions="*,*,*,*,*" ColumnSpacing="8">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="Posición" Style="{StaticResource SecondaryLabel}" HorizontalTextAlignment="Center" />
+                            <Entry Text="{Binding PositionKey}" MaxLength="1" HorizontalTextAlignment="Center" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1" Spacing="4">
+                            <Label Text="Color" Style="{StaticResource SecondaryLabel}" HorizontalTextAlignment="Center" />
+                            <Entry Text="{Binding ColorKey}" MaxLength="1" HorizontalTextAlignment="Center" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="2" Spacing="4">
+                            <Label Text="Forma" Style="{StaticResource SecondaryLabel}" HorizontalTextAlignment="Center" />
+                            <Entry Text="{Binding ShapeKey}" MaxLength="1" HorizontalTextAlignment="Center" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="3" Spacing="4">
+                            <Label Text="Audio" Style="{StaticResource SecondaryLabel}" HorizontalTextAlignment="Center" />
+                            <Entry Text="{Binding AudioKey}" MaxLength="1" HorizontalTextAlignment="Center" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="4" Spacing="4">
+                            <Label Text="Aritm." Style="{StaticResource SecondaryLabel}" HorizontalTextAlignment="Center" />
+                            <Entry Text="{Binding ArithmeticKey}" MaxLength="1" HorizontalTextAlignment="Center" />
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <Picker Title="{Binding L.SettingsLanguageLabel}" ItemsSource="{Binding LanguageOptions}" SelectedIndex="{Binding SelectedLanguageIndex}" />
+                    <Picker Title="Tema visual" ItemsSource="{Binding ThemeOptions}" SelectedIndex="{Binding SelectedThemeIndex}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="{Binding L.SettingsSaveButton}" Command="{Binding SaveSettingsCommand}" Style="{StaticResource PrimaryCtaButton}" />
+            <Label Text="{Binding StatusMessage}" Style="{StaticResource SecondaryLabel}" TextColor="{StaticResource AccentEmerald}"
+                   HorizontalTextAlignment="Center" Margin="0,0,0,20" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

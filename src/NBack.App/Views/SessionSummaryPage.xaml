@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="NBack.App.Views.SessionSummaryPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:NBack.App.ViewModels"
+    x:DataType="vm:SummaryViewModel"
+    Title="Resumen de Sesión"
+    Shell.NavBarIsVisible="False"
+    Shell.TabBarIsVisible="False">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24,24" Spacing="16" MaximumWidthRequest="720" HorizontalOptions="Center">
+
+            <!-- Sesión Diaria Guiada: Descanso entre bloques -->
+            <Border IsVisible="{Binding IsGuidedRestActive}" Style="{StaticResource CardBorder}"
+                    Stroke="{StaticResource AccentEmerald}" StrokeThickness="1.5" Padding="16">
+                <VerticalStackLayout Spacing="8">
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+                        <VerticalStackLayout Spacing="2" VerticalOptions="Center">
+                            <Label Text="{Binding GuidedBannerTitle}" FontAttributes="Bold" FontSize="15" TextColor="{StaticResource AccentEmerald}" />
+                            <Label Text="{Binding GuidedBannerDetail}" Style="{StaticResource MonoCaptionLabel}" />
+                        </VerticalStackLayout>
+                        <Button Grid.Column="1" Text="{Binding GuidedPauseButtonText}" Command="{Binding ToggleRestPauseCommand}"
+                                Style="{StaticResource SecondaryButton}" HeightRequest="38" MinimumHeightRequest="38" Padding="12,0" />
+                    </Grid>
+                    <ProgressBar Progress="{Binding GuidedRestProgress}" ProgressColor="{StaticResource AccentEmerald}" HeightRequest="6" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Sesión Diaria Guiada: Resumen Global Final -->
+            <Border IsVisible="{Binding IsGuidedWorkoutCompleted}" Style="{StaticResource CardBorder}"
+                    Stroke="{StaticResource AccentEmerald}" StrokeThickness="2" Padding="18">
+                <VerticalStackLayout Spacing="6" HorizontalOptions="Center">
+                    <Label Text="{Binding GuidedBannerTitle}" FontAttributes="Bold" FontSize="18"
+                           TextColor="{StaticResource AccentEmerald}" HorizontalTextAlignment="Center" />
+                    <Label Text="{Binding GuidedFinalStatsText}" Style="{StaticResource MonoCaptionLabel}"
+                           HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Banner Adaptativo -->
+            <Border Style="{StaticResource CardBorder}" Stroke="{Binding OutcomeAccentColor}" StrokeThickness="1.5" Padding="22">
+                <VerticalStackLayout Spacing="6" HorizontalOptions="Center">
+                    <Label Text="{Binding ModeSubtitle}" Style="{StaticResource SecondaryLabel}" HorizontalTextAlignment="Center" />
+                    <Label Text="{Binding OutcomeHeadline}" FontSize="24" FontAttributes="Bold"
+                           TextColor="{Binding OutcomeAccentColor}" HorizontalTextAlignment="Center" />
+                    <Label Text="{Binding OutcomeReason}" Style="{StaticResource SecondaryLabel}" HorizontalTextAlignment="Center" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Logros Desbloqueados -->
+            <Border IsVisible="{Binding HasNewAchievements}" Style="{StaticResource SubCardBorder}"
+                    Stroke="{StaticResource AccentAmber}" StrokeThickness="1.5" Padding="14">
+                <Label Text="{Binding NewAchievementsText}" FontAttributes="Bold" TextColor="{StaticResource AccentAmber}"
+                       HorizontalTextAlignment="Center" />
+            </Border>
+
+            <!-- Resistencia a Trampas (Lures) -->
+            <Border IsVisible="{Binding HasLureMetrics}" Style="{StaticResource SubCardBorder}"
+                    Stroke="{StaticResource AccentAmber}" StrokeThickness="1" Padding="14">
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                    <VerticalStackLayout Spacing="2" VerticalOptions="Center">
+                        <Label Text="⚡ Resistencia a Trampas (Lures N±1)" FontAttributes="Bold" FontSize="14" TextColor="{StaticResource AccentAmber}" />
+                        <Label Text="{Binding LureResistanceDetailText}" Style="{StaticResource SecondaryLabel}" FontSize="12" />
+                    </VerticalStackLayout>
+                    <Label Grid.Column="1" Text="{Binding LureResistanceRateText}" FontSize="22" FontAttributes="Bold"
+                           TextColor="{StaticResource AccentAmber}" VerticalOptions="Center" />
+                </Grid>
+            </Border>
+
+            <!-- Métricas Principales -->
+            <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+                <Border Style="{StaticResource CardBorder}" Padding="14">
+                    <VerticalStackLayout Spacing="2" HorizontalOptions="Center">
+                        <Label Text="{Binding L.SummaryAccuracyLabel}" Style="{StaticResource SecondaryLabel}" HorizontalTextAlignment="Center" />
+                        <Label Text="{Binding CombinedAccuracyText}" Style="{StaticResource MetricValueLabel}" HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Column="1" Style="{StaticResource CardBorder}" Padding="14">
+                    <VerticalStackLayout Spacing="2" HorizontalOptions="Center">
+                        <Label Text="{Binding L.SummaryDPrimeLabel}" Style="{StaticResource SecondaryLabel}" HorizontalTextAlignment="Center" />
+                        <Label Text="{Binding CombinedDPrimeText}" Style="{StaticResource MetricValueLabel}"
+                               TextColor="{StaticResource AccentIndigo}" HorizontalTextAlignment="Center" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border Grid.Column="2" Style="{StaticResource CardBorder}" Padding="14">
+                    <VerticalStackLayout Spacing="2" HorizontalOptions="Center">
+                        <Label Text="{Binding L.SummaryReactionLabel}" Style="{StaticResource SecondaryLabel}" HorizontalTextAlignment="Center" />
+                        <Label Text="{Binding AvgReactionText}" FontSize="22" FontAttributes="Bold"
+                               TextColor="{StaticResource AccentEmerald}" HorizontalTextAlignment="Center" VerticalOptions="Center" />
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+
+            <!-- Desglose por Modalidad -->
+            <Border Style="{StaticResource CardBorder}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="{Binding L.SummaryBreakdownTitle}" Style="{StaticResource SectionTitleLabel}" />
+                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding ModalityBreakdown}" Spacing="10">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="vm:ModalityScoreDisplay">
+                                <Border Style="{StaticResource SubCardBorder}">
+                                    <VerticalStackLayout Spacing="6">
+                                        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10">
+                                            <Label Text="{Binding ModalityName}" FontAttributes="Bold" FontSize="15" />
+                                            <Label Grid.Column="1" Text="{Binding DPrimeText}" TextColor="{StaticResource AccentIndigo}" FontAttributes="Bold" />
+                                            <Label Grid.Column="2" Text="{Binding AccuracyText}" TextColor="{StaticResource AccentCyan}" FontAttributes="Bold" />
+                                        </Grid>
+                                        <ProgressBar Progress="{Binding AccuracyRatio}" ProgressColor="{StaticResource AccentCyan}" HeightRequest="6" />
+                                        <Grid ColumnDefinitions="*,Auto">
+                                            <Label Text="{Binding MatrixText}" Style="{StaticResource SecondaryLabel}" FontSize="12" />
+                                            <Label Grid.Column="1" Text="{Binding ReactionTimeText}" Style="{StaticResource SecondaryLabel}" FontSize="12" />
+                                        </Grid>
+                                    </VerticalStackLayout>
+                                </Border>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Línea de tiempo de ensayos -->
+            <Border Style="{StaticResource CardBorder}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="{Binding L.SummaryTimelineTitle}" Style="{StaticResource SectionTitleLabel}" />
+                    <Label Text="W = Calentamiento · ✓ = Acierto · ✗ = Error · L = Lure resistido · · = Rechazo correcto"
+                           Style="{StaticResource SecondaryLabel}" FontSize="11" />
+                    <FlexLayout BindableLayout.ItemsSource="{Binding TrialTimeline}" Wrap="Wrap" JustifyContent="Start">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="vm:TrialTimelineItem">
+                                <Border BackgroundColor="{Binding BadgeColor}" StrokeThickness="0"
+                                        StrokeShape="RoundRectangle 6" WidthRequest="28" HeightRequest="28" Margin="3">
+                                    <Label Text="{Binding Label}" TextColor="White" FontSize="12" FontAttributes="Bold"
+                                           HorizontalTextAlignment="Center" VerticalTextAlignment="Center" />
+                                </Border>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </FlexLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Acciones -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12" Margin="0,6,0,4">
+                <Button Text="{Binding BackButtonText}" Command="{Binding ReturnHomeCommand}" Style="{StaticResource SecondaryButton}" />
+                <Button Grid.Column="1" Text="{Binding NextNButtonText}" Command="{Binding PlayNextBlockCommand}" Style="{StaticResource PrimaryCtaButton}" />
+            </Grid>
+
+            <Label Text="{Binding KeyboardHintText}" Style="{StaticResource SecondaryLabel}" FontSize="11"
+                   HorizontalTextAlignment="Center" Margin="0,0,0,20" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
