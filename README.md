@@ -7,7 +7,7 @@
 ![.NET 10](https://img.shields.io/badge/.NET-10.0-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)
 ![.NET MAUI](https://img.shields.io/badge/.NET%20MAUI-XAML%20SourceGen-0284C7?style=for-the-badge)
 ![SQLite](https://img.shields.io/badge/SQLite-Local--First%20WAL-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
-![Tests](https://img.shields.io/badge/xUnit-49%20Tests%20Passing-10B981?style=for-the-badge)
+![Tests](https://img.shields.io/badge/xUnit-50%20Tests%20Passing-10B981?style=for-the-badge)
 ![Build](https://img.shields.io/badge/Warnings-0-10B981?style=for-the-badge)
 ![CI/CD](https://img.shields.io/badge/CI%2FCD-GitHub%20Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white)
 ![Platforms](https://img.shields.io/badge/Platforms-Windows%20%7C%20Android%20%7C%20iOS%20%7C%20macOS-1E293B?style=for-the-badge)
@@ -25,7 +25,7 @@
 - **Presentación desacoplada (`NBack.Presentation`)**: ViewModels reales (`CommunityToolkit.Mvvm` con propiedades `partial` compatibles con NativeAOT/WinRT) probados unitariamente sobre `net10.0` en Windows y Linux mediante abstracciones de navegación, reloj y plataforma.
 - **Gráficos vectoriales nativos sin librerías pesadas**: Tablero 3×3 / 4×4, anillo circular de meta diaria, curva dual interactiva ($N$ + $d'$) y mapa de calor de 90 días con tooltips táctiles y hover renderizados con `Microsoft.Maui.Graphics` (`IDrawable`).
 - **Audio DSP en C# puro**: Sintetizador WAV 16-bit PCM (44.1 kHz, envolvente ADSR) + normalizador de sonoridad RMS (`-16 dBFS`) con limitador de pico y precarga en RAM (<15 ms de latencia, offline).
-- **Calidad verificada**: **49 pruebas automatizadas** (unitarias + integración SQLite `:memory:` + validación binaria RIFF/WAVE + ViewModels) y compilación con **0 advertencias y 0 errores**.
+- **Calidad verificada**: **50 pruebas automatizadas** (unitarias + integración SQLite `:memory:` + validación binaria RIFF/WAVE + ViewModels + paridad bilingüe `.resx`) y compilación con **0 advertencias y 0 errores**.
 
 ---
 
@@ -131,7 +131,7 @@ N-BackApp/
 │   ├── NBack.Presentation/         # ViewModels y servicios desacoplados con abstracciones de plataforma
 │   └── NBack.App/                  # App .NET 10 MAUI (Views, Controls, Converters, Resources, Platforms)
 ├── tests/
-│   └── NBack.Tests/                # 8 suites xUnit (49 pruebas automatizadas)
+│   └── NBack.Tests/                # 8 suites xUnit (50 pruebas automatizadas)
 ├── tools/
 │   ├── GenerateVoiceClips.ps1      # Generador offline de clips WAV normalizados (ES/EN/Números)
 │   └── PackageRelease.ps1          # Empaquetado local Windows MSIX y Android APK/AAB
@@ -143,7 +143,7 @@ N-BackApp/
 
 ## Estrategia de Pruebas y Calidad
 
-La suite en `tests/NBack.Tests` ejecuta **49 pruebas en ~0.5 s** cubriendo toda la pirámide lógica:
+La suite en `tests/NBack.Tests` ejecuta **50 pruebas en ~0.6 s** cubriendo toda la pirámide lógica:
 
 | Suite | Alcance verificado |
 | :--- | :--- |
@@ -169,7 +169,7 @@ La suite en `tests/NBack.Tests` ejecuta **49 pruebas en ~0.5 s** cubriendo toda 
 # 1. Compilar los 6 proyectos de la solución
 dotnet build NBackApp.slnx
 
-# 2. Ejecutar las 49 pruebas automatizadas
+# 2. Ejecutar las 50 pruebas automatizadas
 dotnet test tests/NBack.Tests/NBack.Tests.csproj
 
 # 3. Ejecutar la aplicación nativa en Windows
@@ -203,7 +203,7 @@ powershell -ExecutionPolicy Bypass -File tools/PackageRelease.ps1 -Target Androi
 ```
 
 ### Pipelines en GitHub Actions
-- **[CI — Build & Tests](.github/workflows/ci.yml)**: En cada `push` y `pull_request`, ejecuta las 49 pruebas con recolección de cobertura (`coverlet.collector` + `.trx`) en `ubuntu-latest` y compila el binario Release de Windows MAUI en `windows-latest`.
+- **[CI — Build & Tests](.github/workflows/ci.yml)**: En cada `push` y `pull_request`, ejecuta las 50 pruebas con recolección de cobertura (`coverlet.collector` + `.trx`) en `ubuntu-latest` y compila el binario Release de Windows MAUI en `windows-latest`.
 - **[Release Packaging](.github/workflows/release-package.yml)**: En tags `v*.*.*` o ejecución manual (`workflow_dispatch`), genera y sube artefactos **Windows MSIX** y **Android APK/AAB** (con firma automática opcional mediante secretos de repositorio).
 
 ---

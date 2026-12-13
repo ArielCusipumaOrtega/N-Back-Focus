@@ -9,7 +9,7 @@
     Shell.NavBarIsVisible="False">
 
     <ScrollView>
-        <VerticalStackLayout Padding="24,20" Spacing="16" MaximumWidthRequest="780" HorizontalOptions="Center">
+        <VerticalStackLayout Padding="{OnIdiom Phone='14,14', Default='24,20'}" Spacing="16" MaximumWidthRequest="780" HorizontalOptions="Fill">
 
             <VerticalStackLayout Spacing="2">
                 <Label Text="{Binding L.StatsHeaderEyebrow}" FontSize="12" CharacterSpacing="2" TextColor="{StaticResource AccentCyan}" FontAttributes="Bold" />
@@ -18,7 +18,7 @@
 
             <!-- Filtros de modalidad -->
             <FlexLayout Wrap="Wrap" JustifyContent="Start">
-                <Button Text="Todos" Command="{Binding SelectFilterCommand}" CommandParameter="0" Style="{StaticResource SecondaryButton}" Margin="0,0,8,8">
+                <Button Text="{Binding L.StatsFilterAll}" Command="{Binding SelectFilterCommand}" CommandParameter="0" Style="{StaticResource SecondaryButton}" Margin="0,0,8,8">
                     <Button.Triggers>
                         <DataTrigger TargetType="Button" Binding="{Binding SelectedFilterIndex}" Value="0">
                             <Setter Property="BackgroundColor" Value="{StaticResource AccentCyan}" />
@@ -50,7 +50,7 @@
                         </DataTrigger>
                     </Button.Triggers>
                 </Button>
-                <Button Text="Aritmética" Command="{Binding SelectFilterCommand}" CommandParameter="5" Style="{StaticResource SecondaryButton}" Margin="0,0,8,8">
+                <Button Text="{Binding L.ModalityArithmetic}" Command="{Binding SelectFilterCommand}" CommandParameter="5" Style="{StaticResource SecondaryButton}" Margin="0,0,8,8">
                     <Button.Triggers>
                         <DataTrigger TargetType="Button" Binding="{Binding SelectedFilterIndex}" Value="5">
                             <Setter Property="BackgroundColor" Value="{StaticResource AccentEmerald}" />
@@ -60,30 +60,30 @@
                 </Button>
             </FlexLayout>
 
-            <!-- KPIs -->
-            <Grid ColumnDefinitions="*,*,*,*" ColumnSpacing="10">
-                <Border Style="{StaticResource CardBorder}" Padding="12">
+            <!-- KPIs (2x2 legible tanto en celular de 360px como en escritorio) -->
+            <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="10" RowSpacing="10">
+                <Border Grid.Row="0" Grid.Column="0" Style="{StaticResource CardBorder}" Padding="12">
                     <VerticalStackLayout Spacing="2" HorizontalOptions="Center">
-                        <Label Text="Máximo N" Style="{StaticResource SecondaryLabel}" HorizontalTextAlignment="Center" />
-                        <Label Text="{Binding PeakNText}" FontSize="20" FontAttributes="Bold" TextColor="{StaticResource AccentCyan}" HorizontalTextAlignment="Center" />
+                        <Label Text="{Binding L.StatsKpiPeakN}" Style="{StaticResource SecondaryLabel}" HorizontalTextAlignment="Center" />
+                        <Label Text="{Binding PeakNText}" Style="{StaticResource MetricValueLabel}" FontSize="20" TextColor="{StaticResource AccentCyan}" HorizontalTextAlignment="Center" />
                     </VerticalStackLayout>
                 </Border>
-                <Border Grid.Column="1" Style="{StaticResource CardBorder}" Padding="12">
+                <Border Grid.Row="0" Grid.Column="1" Style="{StaticResource CardBorder}" Padding="12">
                     <VerticalStackLayout Spacing="2" HorizontalOptions="Center">
-                        <Label Text="d' Medio" Style="{StaticResource SecondaryLabel}" HorizontalTextAlignment="Center" />
-                        <Label Text="{Binding AvgDPrimeText}" FontSize="20" FontAttributes="Bold" TextColor="{StaticResource AccentIndigo}" HorizontalTextAlignment="Center" />
+                        <Label Text="{Binding L.StatsKpiAvgDPrime}" Style="{StaticResource SecondaryLabel}" HorizontalTextAlignment="Center" />
+                        <Label Text="{Binding AvgDPrimeText}" Style="{StaticResource MetricValueLabel}" FontSize="20" TextColor="{StaticResource AccentIndigo}" HorizontalTextAlignment="Center" />
                     </VerticalStackLayout>
                 </Border>
-                <Border Grid.Column="2" Style="{StaticResource CardBorder}" Padding="12">
+                <Border Grid.Row="1" Grid.Column="0" Style="{StaticResource CardBorder}" Padding="12">
                     <VerticalStackLayout Spacing="2" HorizontalOptions="Center">
-                        <Label Text="Precisión" Style="{StaticResource SecondaryLabel}" HorizontalTextAlignment="Center" />
-                        <Label Text="{Binding AvgAccuracyText}" FontSize="20" FontAttributes="Bold" TextColor="{StaticResource AccentEmerald}" HorizontalTextAlignment="Center" />
+                        <Label Text="{Binding L.StatsKpiAccuracy}" Style="{StaticResource SecondaryLabel}" HorizontalTextAlignment="Center" />
+                        <Label Text="{Binding AvgAccuracyText}" Style="{StaticResource MetricValueLabel}" FontSize="20" TextColor="{StaticResource AccentEmerald}" HorizontalTextAlignment="Center" />
                     </VerticalStackLayout>
                 </Border>
-                <Border Grid.Column="3" Style="{StaticResource CardBorder}" Padding="12">
+                <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource CardBorder}" Padding="12">
                     <VerticalStackLayout Spacing="2" HorizontalOptions="Center">
-                        <Label Text="Mejor Racha" Style="{StaticResource SecondaryLabel}" HorizontalTextAlignment="Center" />
-                        <Label Text="{Binding LongestStreakText}" FontSize="20" FontAttributes="Bold" TextColor="{StaticResource AccentAmber}" HorizontalTextAlignment="Center" />
+                        <Label Text="{Binding L.StatsKpiBestStreak}" Style="{StaticResource SecondaryLabel}" HorizontalTextAlignment="Center" />
+                        <Label Text="{Binding LongestStreakText}" Style="{StaticResource MetricValueLabel}" FontSize="20" TextColor="{StaticResource AccentAmber}" HorizontalTextAlignment="Center" />
                     </VerticalStackLayout>
                 </Border>
             </Grid>
@@ -93,7 +93,7 @@
                     Stroke="{StaticResource AccentAmber}" StrokeThickness="1" Padding="14">
                 <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
                     <VerticalStackLayout Spacing="2" VerticalOptions="Center">
-                        <Label Text="⚡ Resistencia Global a Trampas (Lures N±1)" FontAttributes="Bold" FontSize="14" TextColor="{StaticResource AccentAmber}" />
+                        <Label Text="{Binding L.StatsGlobalLureTitle}" FontAttributes="Bold" FontSize="14" TextColor="{StaticResource AccentAmber}" />
                         <Label Text="{Binding OverallLureDetailText}" Style="{StaticResource SecondaryLabel}" FontSize="12" />
                     </VerticalStackLayout>
                     <Label Grid.Column="1" Text="{Binding OverallLureRateText}" FontSize="22" FontAttributes="Bold"
@@ -104,7 +104,7 @@
             <!-- Gráfica de evolución -->
             <Border Style="{StaticResource CardBorder}">
                 <VerticalStackLayout Spacing="8">
-                    <Label Text="Evolución de Nivel N y Sensibilidad d'" Style="{StaticResource SectionTitleLabel}" />
+                    <Label Text="{Binding L.StatsChartTitle}" Style="{StaticResource SectionTitleLabel}" />
                     <GraphicsView x:Name="ProgressChartView" Drawable="{Binding ProgressDrawable}" HeightRequest="225"
                                   StartInteraction="OnProgressChartTouch"
                                   DragInteraction="OnProgressChartTouch"
@@ -116,7 +116,7 @@
             <!-- Mapa de Calor 90 días -->
             <Border Style="{StaticResource CardBorder}">
                 <VerticalStackLayout Spacing="8">
-                    <Label Text="Constancia (Últimos 90 días)" Style="{StaticResource SectionTitleLabel}" />
+                    <Label Text="{Binding L.StatsHeatmapTitle}" Style="{StaticResource SectionTitleLabel}" />
                     <GraphicsView x:Name="HeatmapView" Drawable="{Binding HeatmapDrawable}" HeightRequest="150"
                                   StartInteraction="OnHeatmapTouch"
                                   DragInteraction="OnHeatmapTouch"
@@ -128,12 +128,12 @@
             <!-- Exportación CSV / JSON e Importación -->
             <Border Style="{StaticResource CardBorder}">
                 <VerticalStackLayout Spacing="10">
-                    <Label Text="Exportación Científica y Respaldo" Style="{StaticResource SectionTitleLabel}" />
+                    <Label Text="{Binding L.StatsExportTitle}" Style="{StaticResource SectionTitleLabel}" />
                     <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="10" RowSpacing="10">
-                        <Button Text="Exportar CSV" Command="{Binding ExportCsvCommand}" Style="{StaticResource SecondaryButton}" />
-                        <Button Grid.Column="1" Text="Respaldo JSON" Command="{Binding ExportJsonCommand}" Style="{StaticResource SecondaryButton}" />
-                        <Button Grid.Row="1" Text="Importar Respaldo JSON" Command="{Binding ImportJsonCommand}" Style="{StaticResource SecondaryButton}" />
-                        <Button Grid.Row="1" Grid.Column="1" Text="Compartir Último Archivo" Command="{Binding ShareLastExportCommand}"
+                        <Button Text="{Binding L.StatsExportCsv}" Command="{Binding ExportCsvCommand}" Style="{StaticResource SecondaryButton}" />
+                        <Button Grid.Column="1" Text="{Binding L.StatsExportJson}" Command="{Binding ExportJsonCommand}" Style="{StaticResource SecondaryButton}" />
+                        <Button Grid.Row="1" Text="{Binding L.StatsImportJson}" Command="{Binding ImportJsonCommand}" Style="{StaticResource SecondaryButton}" />
+                        <Button Grid.Row="1" Grid.Column="1" Text="{Binding L.StatsShare}" Command="{Binding ShareLastExportCommand}"
                                 IsEnabled="{Binding HasLastExportFile}" Style="{StaticResource SecondaryButton}" />
                     </Grid>
                     <Label Text="{Binding ExportStatusText}" Style="{StaticResource SecondaryLabel}" FontSize="12" TextColor="{StaticResource AccentEmerald}" />
@@ -143,7 +143,7 @@
             <!-- Logros -->
             <Border Style="{StaticResource CardBorder}">
                 <VerticalStackLayout Spacing="10">
-                    <Label Text="Logros Cognitivos" Style="{StaticResource SectionTitleLabel}" />
+                    <Label Text="{Binding L.StatsAchievementsTitle}" Style="{StaticResource SectionTitleLabel}" />
                     <FlexLayout BindableLayout.ItemsSource="{Binding Achievements}" Wrap="Wrap" JustifyContent="Start">
                         <BindableLayout.ItemTemplate>
                             <DataTemplate x:DataType="vm:AchievementDisplayItem">
@@ -167,10 +167,10 @@
             <Border Style="{StaticResource CardBorder}" Margin="0,0,0,20">
                 <VerticalStackLayout Spacing="10">
                     <Grid ColumnDefinitions="*,Auto">
-                        <Label Text="Sesiones Recientes" Style="{StaticResource SectionTitleLabel}" />
-                        <Label Grid.Column="1" Text="{Binding TotalSessionsText, StringFormat='{0} totales'}" Style="{StaticResource SecondaryLabel}" VerticalOptions="Center" />
+                        <Label Text="{Binding L.StatsRecentSessionsTitle}" Style="{StaticResource SectionTitleLabel}" />
+                        <Label Grid.Column="1" Text="{Binding TotalSessionsText}" Style="{StaticResource SecondaryLabel}" VerticalOptions="Center" />
                     </Grid>
-                    <Label Text="Toca cualquier sesión para inspeccionar su desglose completo y línea de tiempo."
+                    <Label Text="{Binding L.StatsHistoryTapHint}"
                            Style="{StaticResource SecondaryLabel}" FontSize="11" />
                     <VerticalStackLayout BindableLayout.ItemsSource="{Binding RecentHistory}" Spacing="8">
                         <BindableLayout.ItemTemplate>

@@ -9,7 +9,7 @@
     Shell.NavBarIsVisible="False">
 
     <ScrollView>
-        <VerticalStackLayout Padding="24,20" Spacing="18" MaximumWidthRequest="760" HorizontalOptions="Center">
+        <VerticalStackLayout Padding="{OnIdiom Phone='14,14', Default='24,20'}" Spacing="16" MaximumWidthRequest="760" HorizontalOptions="Fill">
 
             <!-- Header -->
             <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
@@ -62,19 +62,19 @@
                     <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
                         <Border Style="{StaticResource SubCardBorder}">
                             <VerticalStackLayout Spacing="2" HorizontalOptions="Center">
-                                <Label Text="d' (7d)" Style="{StaticResource SecondaryLabel}" HorizontalTextAlignment="Center" />
+                                <Label Text="{Binding L.HomeKpiDPrime}" Style="{StaticResource SecondaryLabel}" HorizontalTextAlignment="Center" />
                                 <Label Text="{Binding RecentDPrimeText}" Style="{StaticResource MetricValueLabel}" FontSize="20" TextColor="{StaticResource AccentCyan}" HorizontalTextAlignment="Center" />
                             </VerticalStackLayout>
                         </Border>
                         <Border Grid.Column="1" Style="{StaticResource SubCardBorder}">
                             <VerticalStackLayout Spacing="2" HorizontalOptions="Center">
-                                <Label Text="Precisión" Style="{StaticResource SecondaryLabel}" HorizontalTextAlignment="Center" />
+                                <Label Text="{Binding L.HomeKpiAccuracy}" Style="{StaticResource SecondaryLabel}" HorizontalTextAlignment="Center" />
                                 <Label Text="{Binding RecentAccuracyText}" Style="{StaticResource MetricValueLabel}" FontSize="20" TextColor="{StaticResource AccentEmerald}" HorizontalTextAlignment="Center" />
                             </VerticalStackLayout>
                         </Border>
                         <Border Grid.Column="2" Style="{StaticResource SubCardBorder}">
                             <VerticalStackLayout Spacing="2" HorizontalOptions="Center">
-                                <Label Text="Bloques" Style="{StaticResource SecondaryLabel}" HorizontalTextAlignment="Center" />
+                                <Label Text="{Binding L.HomeKpiBlocks}" Style="{StaticResource SecondaryLabel}" HorizontalTextAlignment="Center" />
                                 <Label Text="{Binding TotalSessions}" Style="{StaticResource MetricValueLabel}" FontSize="20" TextColor="{StaticResource AccentIndigo}" HorizontalTextAlignment="Center" />
                             </VerticalStackLayout>
                         </Border>
@@ -87,7 +87,7 @@
                 <VerticalStackLayout Spacing="12">
                     <Label Text="{Binding L.ModalitySectionTitle}" Style="{StaticResource SectionTitleLabel}" />
                     <FlexLayout Wrap="Wrap" JustifyContent="Start" AlignItems="Center">
-                        <Button Text="Dual (Núcleo)" Command="{Binding SelectModeCommand}" CommandParameter="Dual"
+                        <Button Text="{Binding L.ChipDualCore}" Command="{Binding SelectModeCommand}" CommandParameter="Dual"
                                 Style="{StaticResource SecondaryButton}" Margin="0,0,8,8">
                             <Button.Triggers>
                                 <DataTrigger TargetType="Button" Binding="{Binding IsDualSelected}" Value="True">
@@ -96,7 +96,7 @@
                                 </DataTrigger>
                             </Button.Triggers>
                         </Button>
-                        <Button Text="Single Posición" Command="{Binding SelectModeCommand}" CommandParameter="SinglePosition"
+                        <Button Text="{Binding L.ChipSinglePos}" Command="{Binding SelectModeCommand}" CommandParameter="SinglePosition"
                                 Style="{StaticResource SecondaryButton}" Margin="0,0,8,8">
                             <Button.Triggers>
                                 <DataTrigger TargetType="Button" Binding="{Binding IsSinglePosSelected}" Value="True">
@@ -105,7 +105,7 @@
                                 </DataTrigger>
                             </Button.Triggers>
                         </Button>
-                        <Button Text="Single Audio" Command="{Binding SelectModeCommand}" CommandParameter="SingleAudio"
+                        <Button Text="{Binding L.ChipSingleAudio}" Command="{Binding SelectModeCommand}" CommandParameter="SingleAudio"
                                 Style="{StaticResource SecondaryButton}" Margin="0,0,8,8">
                             <Button.Triggers>
                                 <DataTrigger TargetType="Button" Binding="{Binding IsSingleAudioSelected}" Value="True">
@@ -114,7 +114,7 @@
                                 </DataTrigger>
                             </Button.Triggers>
                         </Button>
-                        <Button Text="Triple (+Color)" Command="{Binding SelectModeCommand}" CommandParameter="Triple"
+                        <Button Text="{Binding L.ChipTriple}" Command="{Binding SelectModeCommand}" CommandParameter="Triple"
                                 Style="{StaticResource SecondaryButton}" Margin="0,0,8,8">
                             <Button.Triggers>
                                 <DataTrigger TargetType="Button" Binding="{Binding IsTripleSelected}" Value="True">
@@ -123,7 +123,7 @@
                                 </DataTrigger>
                             </Button.Triggers>
                         </Button>
-                        <Button Text="Quad (+Color +Forma)" Command="{Binding SelectModeCommand}" CommandParameter="Quad"
+                        <Button Text="{Binding L.ChipQuad}" Command="{Binding SelectModeCommand}" CommandParameter="Quad"
                                 Style="{StaticResource SecondaryButton}" Margin="0,0,8,8">
                             <Button.Triggers>
                                 <DataTrigger TargetType="Button" Binding="{Binding IsQuadSelected}" Value="True">
@@ -132,7 +132,7 @@
                                 </DataTrigger>
                             </Button.Triggers>
                         </Button>
-                        <Button Text="Dual + Aritmética (∑)" Command="{Binding SelectModeCommand}" CommandParameter="DualArithmetic"
+                        <Button Text="{Binding L.ChipDualArithmetic}" Command="{Binding SelectModeCommand}" CommandParameter="DualArithmetic"
                                 Style="{StaticResource SecondaryButton}" Margin="0,0,8,8">
                             <Button.Triggers>
                                 <DataTrigger TargetType="Button" Binding="{Binding IsDualArithmeticSelected}" Value="True">

@@ -1,3 +1,4 @@
+using NBack.Core.Localization;
 using NBack.Core.Models;
 using NBack.Presentation.Services;
 
@@ -11,6 +12,7 @@ public partial class TutorialPage : ContentPage
     {
         InitializeComponent();
         _appState = appState;
+        BindingContext = LocalizedStrings.Current;
     }
 
     private async void OnBackClicked(object? sender, EventArgs e)

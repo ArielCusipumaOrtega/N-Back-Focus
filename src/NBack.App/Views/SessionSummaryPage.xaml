@@ -5,12 +5,12 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:vm="clr-namespace:NBack.App.ViewModels"
     x:DataType="vm:SummaryViewModel"
-    Title="Resumen de Sesión"
+    Title="{Binding L.SummaryTitle}"
     Shell.NavBarIsVisible="False"
     Shell.TabBarIsVisible="False">
 
     <ScrollView>
-        <VerticalStackLayout Padding="24,24" Spacing="16" MaximumWidthRequest="720" HorizontalOptions="Center">
+        <VerticalStackLayout Padding="{OnIdiom Phone='14,16', Default='24,24'}" Spacing="16" MaximumWidthRequest="720" HorizontalOptions="Fill">
 
             <!-- Sesión Diaria Guiada: Descanso entre bloques -->
             <Border IsVisible="{Binding IsGuidedRestActive}" Style="{StaticResource CardBorder}"
@@ -61,7 +61,7 @@
                     Stroke="{StaticResource AccentAmber}" StrokeThickness="1" Padding="14">
                 <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
                     <VerticalStackLayout Spacing="2" VerticalOptions="Center">
-                        <Label Text="⚡ Resistencia a Trampas (Lures N±1)" FontAttributes="Bold" FontSize="14" TextColor="{StaticResource AccentAmber}" />
+                        <Label Text="{Binding L.SummaryLureTitle}" FontAttributes="Bold" FontSize="14" TextColor="{StaticResource AccentAmber}" />
                         <Label Text="{Binding LureResistanceDetailText}" Style="{StaticResource SecondaryLabel}" FontSize="12" />
                     </VerticalStackLayout>
                     <Label Grid.Column="1" Text="{Binding LureResistanceRateText}" FontSize="22" FontAttributes="Bold"
@@ -124,7 +124,7 @@
             <Border Style="{StaticResource CardBorder}">
                 <VerticalStackLayout Spacing="10">
                     <Label Text="{Binding L.SummaryTimelineTitle}" Style="{StaticResource SectionTitleLabel}" />
-                    <Label Text="W = Calentamiento · ✓ = Acierto · ✗ = Error · L = Lure resistido · · = Rechazo correcto"
+                    <Label Text="{Binding L.SummaryTimelineLegend}"
                            Style="{StaticResource SecondaryLabel}" FontSize="11" />
                     <FlexLayout BindableLayout.ItemsSource="{Binding TrialTimeline}" Wrap="Wrap" JustifyContent="Start">
                         <BindableLayout.ItemTemplate>
@@ -146,7 +146,8 @@
                 <Button Grid.Column="1" Text="{Binding NextNButtonText}" Command="{Binding PlayNextBlockCommand}" Style="{StaticResource PrimaryCtaButton}" />
             </Grid>
 
-            <Label Text="{Binding KeyboardHintText}" Style="{StaticResource SecondaryLabel}" FontSize="11"
+            <Label Text="{Binding KeyboardHintText}" IsVisible="{OnIdiom Phone=False, Default=True}"
+                   Style="{StaticResource SecondaryLabel}" FontSize="11"
                    HorizontalTextAlignment="Center" Margin="0,0,0,20" />
 
         </VerticalStackLayout>

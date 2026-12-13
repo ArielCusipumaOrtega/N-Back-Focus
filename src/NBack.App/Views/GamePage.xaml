@@ -8,93 +8,154 @@
     Shell.NavBarIsVisible="False"
     Shell.TabBarIsVisible="False">
 
-    <Grid RowDefinitions="Auto,*,Auto" Padding="20,16" RowSpacing="12" MaximumWidthRequest="720" HorizontalOptions="Center">
-
-        <!-- HUD Superior Minimalista -->
-        <VerticalStackLayout Spacing="8">
-            <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="10">
-                <Button Text="✕" Command="{Binding AbortCommand}" Style="{StaticResource SecondaryButton}"
-                        WidthRequest="44" HeightRequest="40" Padding="0" MinimumHeightRequest="40" />
-
-                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" HorizontalOptions="Center" Spacing="1">
-                    <Label Text="{Binding ModeBadgeText}" FontSize="13" FontAttributes="Bold"
-                           TextColor="{StaticResource AccentCyan}" HorizontalTextAlignment="Center" CharacterSpacing="1" />
-                    <Label Text="{Binding TrialCounterText}" Style="{StaticResource MonoCaptionLabel}"
-                           HorizontalTextAlignment="Center" />
-                </VerticalStackLayout>
-
-                <Label Grid.Column="2" Text="{Binding AudioCueText}" FontSize="15" FontAttributes="Bold"
-                       TextColor="{StaticResource AccentIndigo}" VerticalOptions="Center" Margin="0,0,6,0" />
-
-                <Button Grid.Column="3" Text="{Binding PauseButtonText}" Command="{Binding TogglePauseCommand}"
-                        Style="{StaticResource SecondaryButton}" HeightRequest="40" MinimumHeightRequest="40" Padding="14,0" />
-            </Grid>
-
-            <ProgressBar Progress="{Binding SessionProgress}" ProgressColor="{StaticResource AccentCyan}" HeightRequest="4" />
-            <Label Text="{Binding StatusBannerText}" Style="{StaticResource SecondaryLabel}" HorizontalTextAlignment="Center" />
-        </VerticalStackLayout>
-
-        <!-- Tablero Vectorial 60+ FPS -->
-        <GraphicsView
-            x:Name="BoardView"
-            Grid.Row="1"
+    <Grid Padding="{OnIdiom Phone='14,12', Default='24,16'}" HorizontalOptions="Fill" VerticalOptions="Fill">
+        <Grid
+            RowDefinitions="92,*,Auto"
+            RowSpacing="{OnIdiom Phone=8, Default=12}"
+            MaximumWidthRequest="680"
             HorizontalOptions="Fill"
-            VerticalOptions="Fill"
-            MinimumHeightRequest="280"
-            MaximumHeightRequest="480"
-            MaximumWidthRequest="480" />
+            VerticalOptions="Fill">
 
-        <!-- Controles Ergonómicos (Táctil + Indicadores de Teclado) -->
-        <VerticalStackLayout Grid.Row="2" Spacing="10">
-            <Grid ColumnDefinitions="*,*" ColumnSpacing="12" RowDefinitions="Auto,Auto" RowSpacing="10">
+            <!-- HUD Superior con dimensiones fijas y responsivas (cero saltos de layout en móvil y escritorio) -->
+            <VerticalStackLayout Grid.Row="0" Spacing="6" HorizontalOptions="Fill" VerticalOptions="Center">
+                <Grid ColumnDefinitions="42,*,40,86" ColumnSpacing="6" HeightRequest="42" HorizontalOptions="Fill">
+                    <Button
+                        Grid.Column="0"
+                        Text="✕"
+                        Command="{Binding AbortCommand}"
+                        Style="{StaticResource SecondaryButton}"
+                        WidthRequest="40"
+                        HeightRequest="38"
+                        Padding="0"
+                        MinimumHeightRequest="38"
+                        HorizontalOptions="Start"
+                        VerticalOptions="Center" />
+
+                    <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" HorizontalOptions="Fill" Spacing="1">
+                        <Label
+                            Text="{Binding ModeBadgeText}"
+                            FontSize="{OnIdiom Phone=12, Default=13}"
+                            FontAttributes="Bold"
+                            TextColor="{StaticResource AccentCyan}"
+                            HorizontalTextAlignment="Center"
+                            CharacterSpacing="0.5"
+                            MaxLines="1"
+                            LineBreakMode="TailTruncation" />
+                        <Label
+                            Text="{Binding TrialCounterText}"
+                            Style="{StaticResource MonoCaptionLabel}"
+                            HorizontalTextAlignment="Center"
+                            MaxLines="1" />
+                    </VerticalStackLayout>
+
+                    <Label
+                        Grid.Column="2"
+                        Text="{Binding AudioCueText}"
+                        FontSize="14"
+                        FontAttributes="Bold"
+                        TextColor="{StaticResource AccentIndigo}"
+                        HorizontalTextAlignment="End"
+                        VerticalTextAlignment="Center"
+                        WidthRequest="38"
+                        MaxLines="1" />
+
+                    <Button
+                        Grid.Column="3"
+                        Text="{Binding PauseButtonText}"
+                        Command="{Binding TogglePauseCommand}"
+                        Style="{StaticResource SecondaryButton}"
+                        FontSize="{OnIdiom Phone=12, Default=13}"
+                        WidthRequest="84"
+                        HeightRequest="38"
+                        MinimumHeightRequest="38"
+                        Padding="6,0"
+                        HorizontalOptions="End"
+                        VerticalOptions="Center" />
+                </Grid>
+
+                <ProgressBar
+                    Progress="{Binding SessionProgress}"
+                    ProgressColor="{StaticResource AccentCyan}"
+                    HeightRequest="4"
+                    HorizontalOptions="Fill" />
+
+                <Label
+                    Text="{Binding StatusBannerText}"
+                    Style="{StaticResource SecondaryLabel}"
+                    HorizontalTextAlignment="Center"
+                    VerticalTextAlignment="Center"
+                    HeightRequest="22"
+                    MaxLines="1"
+                    LineBreakMode="TailTruncation" />
+            </VerticalStackLayout>
+
+            <!-- Tablero Vectorial 60+ FPS en espacio estable -->
+            <GraphicsView
+                x:Name="BoardView"
+                Grid.Row="1"
+                HorizontalOptions="Fill"
+                VerticalOptions="Fill"
+                MinimumHeightRequest="280"
+                MaximumHeightRequest="460"
+                MaximumWidthRequest="460" />
+
+            <!-- Controles Ergonómicos con ancho estable -->
+            <VerticalStackLayout Grid.Row="2" Spacing="10" HorizontalOptions="Fill">
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="12" RowDefinitions="Auto,Auto" RowSpacing="10" HorizontalOptions="Fill">
+                    <Button
+                        x:Name="PosBtn"
+                        Grid.Row="0" Grid.Column="0"
+                        IsVisible="{Binding ShowPositionButton}"
+                        Text="{Binding PositionButtonText}"
+                        Command="{Binding PressPositionCommand}"
+                        BorderColor="{Binding PositionBorderHex, Converter={StaticResource HexToColor}}"
+                        Style="{StaticResource MatchActionButton}" />
+
+                    <Button
+                        x:Name="AudioBtn"
+                        Grid.Row="0" Grid.Column="1"
+                        IsVisible="{Binding ShowAudioButton}"
+                        Text="{Binding AudioButtonText}"
+                        Command="{Binding PressAudioCommand}"
+                        BorderColor="{Binding AudioBorderHex, Converter={StaticResource HexToColor}}"
+                        Style="{StaticResource MatchActionButton}" />
+
+                    <Button
+                        x:Name="ColorBtn"
+                        Grid.Row="1" Grid.Column="0"
+                        IsVisible="{Binding ShowColorButton}"
+                        Text="{Binding ColorButtonText}"
+                        Command="{Binding PressColorCommand}"
+                        BorderColor="{Binding ColorBorderHex, Converter={StaticResource HexToColor}}"
+                        Style="{StaticResource MatchActionButton}" />
+
+                    <Button
+                        x:Name="ShapeBtn"
+                        Grid.Row="1" Grid.Column="1"
+                        IsVisible="{Binding ShowShapeButton}"
+                        Text="{Binding ShapeButtonText}"
+                        Command="{Binding PressShapeCommand}"
+                        BorderColor="{Binding ShapeBorderHex, Converter={StaticResource HexToColor}}"
+                        Style="{StaticResource MatchActionButton}" />
+                </Grid>
+
                 <Button
-                    x:Name="PosBtn"
-                    Grid.Row="0" Grid.Column="0"
-                    IsVisible="{Binding ShowPositionButton}"
-                    Text="{Binding PositionButtonText}"
-                    Command="{Binding PressPositionCommand}"
-                    BorderColor="{Binding PositionBorderHex, Converter={StaticResource HexToColor}}"
+                    x:Name="ArithBtn"
+                    IsVisible="{Binding ShowArithmeticButton}"
+                    Text="{Binding ArithmeticButtonText}"
+                    Command="{Binding PressArithmeticCommand}"
+                    BorderColor="{Binding ArithmeticBorderHex, Converter={StaticResource HexToColor}}"
                     Style="{StaticResource MatchActionButton}" />
 
-                <Button
-                    x:Name="AudioBtn"
-                    Grid.Row="0" Grid.Column="1"
-                    IsVisible="{Binding ShowAudioButton}"
-                    Text="{Binding AudioButtonText}"
-                    Command="{Binding PressAudioCommand}"
-                    BorderColor="{Binding AudioBorderHex, Converter={StaticResource HexToColor}}"
-                    Style="{StaticResource MatchActionButton}" />
+                <Label
+                    Text="{Binding L.GameKeyboardHint}"
+                    IsVisible="{OnIdiom Phone=False, Default=True}"
+                    Style="{StaticResource SecondaryLabel}"
+                    FontSize="11"
+                    HeightRequest="18"
+                    HorizontalTextAlignment="Center" />
+            </VerticalStackLayout>
 
-                <Button
-                    x:Name="ColorBtn"
-                    Grid.Row="1" Grid.Column="0"
-                    IsVisible="{Binding ShowColorButton}"
-                    Text="{Binding ColorButtonText}"
-                    Command="{Binding PressColorCommand}"
-                    BorderColor="{Binding ColorBorderHex, Converter={StaticResource HexToColor}}"
-                    Style="{StaticResource MatchActionButton}" />
-
-                <Button
-                    x:Name="ShapeBtn"
-                    Grid.Row="1" Grid.Column="1"
-                    IsVisible="{Binding ShowShapeButton}"
-                    Text="{Binding ShapeButtonText}"
-                    Command="{Binding PressShapeCommand}"
-                    BorderColor="{Binding ShapeBorderHex, Converter={StaticResource HexToColor}}"
-                    Style="{StaticResource MatchActionButton}" />
-            </Grid>
-
-            <Button
-                x:Name="ArithBtn"
-                IsVisible="{Binding ShowArithmeticButton}"
-                Text="{Binding ArithmeticButtonText}"
-                Command="{Binding PressArithmeticCommand}"
-                BorderColor="{Binding ArithmeticBorderHex, Converter={StaticResource HexToColor}}"
-                Style="{StaticResource MatchActionButton}" />
-
-            <Label Text="{Binding L.GameKeyboardHint}" Style="{StaticResource SecondaryLabel}"
-                   FontSize="11" HorizontalTextAlignment="Center" />
-        </VerticalStackLayout>
-
+        </Grid>
     </Grid>
 </ContentPage>
