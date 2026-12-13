@@ -12,9 +12,35 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <!-- Navegación -->
   <data name="TabTrain" xml:space="preserve"><value>Entrenar</value></data>
   <data name="TabStats" xml:space="preserve"><value>Progreso</value></data>
   <data name="TabSettings" xml:space="preserve"><value>Ajustes</value></data>
+
+  <!-- Modalidades y Modos -->
+  <data name="ModalityPosition" xml:space="preserve"><value>Posición</value></data>
+  <data name="ModalityAudio" xml:space="preserve"><value>Audio</value></data>
+  <data name="ModalityColor" xml:space="preserve"><value>Color</value></data>
+  <data name="ModalityShape" xml:space="preserve"><value>Forma</value></data>
+  <data name="ModalityArithmetic" xml:space="preserve"><value>Aritmética</value></data>
+  <data name="ModalityArithmeticShort" xml:space="preserve"><value>Aritm.</value></data>
+  <data name="ModalityNone" xml:space="preserve"><value>Ninguno</value></data>
+
+  <data name="ModeSinglePosition" xml:space="preserve"><value>Single (Posición)</value></data>
+  <data name="ModeSingleAudio" xml:space="preserve"><value>Single (Audio)</value></data>
+  <data name="ModeDual" xml:space="preserve"><value>Dual N-Back</value></data>
+  <data name="ModeTriple" xml:space="preserve"><value>Triple N-Back</value></data>
+  <data name="ModeQuad" xml:space="preserve"><value>Quad N-Back</value></data>
+  <data name="ModeDualArithmetic" xml:space="preserve"><value>Dual + Aritmética</value></data>
+
+  <data name="ChipDualCore" xml:space="preserve"><value>Dual (Núcleo)</value></data>
+  <data name="ChipSinglePos" xml:space="preserve"><value>Single Posición</value></data>
+  <data name="ChipSingleAudio" xml:space="preserve"><value>Single Audio</value></data>
+  <data name="ChipTriple" xml:space="preserve"><value>Triple (+Color)</value></data>
+  <data name="ChipQuad" xml:space="preserve"><value>Quad (+Color +Forma)</value></data>
+  <data name="ChipDualArithmetic" xml:space="preserve"><value>Dual + Aritmética (∑)</value></data>
+
+  <!-- Home -->
   <data name="GreetingFormat" xml:space="preserve"><value>Hola, {0}</value></data>
   <data name="StartButtonFormat" xml:space="preserve"><value>Iniciar {0} · {1}-Back</value></data>
   <data name="GuidedWorkoutButtonFormat" xml:space="preserve"><value>▶ Sesión Diaria Guiada ({0} bloques · descansos de 15 s)</value></data>
@@ -22,6 +48,11 @@
   <data name="StreakSingleDay" xml:space="preserve"><value>1 día de racha</value></data>
   <data name="StreakMultiDayFormat" xml:space="preserve"><value>{0} días de racha</value></data>
   <data name="RecordFormat" xml:space="preserve"><value>Récord: {0}-Back</value></data>
+  <data name="HomeKpiDPrime" xml:space="preserve"><value>d' (7d)</value></data>
+  <data name="HomeKpiAccuracy" xml:space="preserve"><value>Precisión</value></data>
+  <data name="HomeKpiBlocks" xml:space="preserve"><value>Bloques</value></data>
+  <data name="GoalRingGoalMet" xml:space="preserve"><value>META ✓</value></data>
+  <data name="GoalRingToday" xml:space="preserve"><value>HOY</value></data>
   <data name="ModalitySectionTitle" xml:space="preserve"><value>Modalidad N-Back</value></data>
   <data name="ProtocolSectionTitle" xml:space="preserve"><value>Protocolo de Sesión</value></data>
   <data name="PresetStandard" xml:space="preserve"><value>Estándar</value></data>
@@ -33,31 +64,188 @@
   <data name="TutorialCardTitle" xml:space="preserve"><value>¿Primera vez en Dual N-Back?</value></data>
   <data name="TutorialCardSubtitle" xml:space="preserve"><value>Completa una práctica guiada de 1-Back en 45 segundos.</value></data>
   <data name="TutorialButton" xml:space="preserve"><value>Tutorial</value></data>
+
+  <!-- Game -->
   <data name="PauseLabel" xml:space="preserve"><value>Pausar</value></data>
   <data name="ResumeLabel" xml:space="preserve"><value>Reanudar</value></data>
   <data name="GameKeyboardHint" xml:space="preserve"><value>Teclado: Espacio = Pausa · Esc = Salir</value></data>
+  <data name="GameTutorialBadge" xml:space="preserve"><value>TUTORIAL · DUAL 1-BACK</value></data>
+  <data name="GameGuidedBadgeFormat" xml:space="preserve"><value>SESIÓN DIARIA {0}/{1} · {2} {3}-BACK</value></data>
+  <data name="GameMemorizeInitialFormat" xml:space="preserve"><value>Memoriza los primeros {0} estímulos</value></data>
+  <data name="GameMemorizeStepFormat" xml:space="preserve"><value>Memoriza ({0}/{1})</value></data>
+  <data name="GameLastWarmup" xml:space="preserve"><value>Último estímulo de preparación — prepárate para responder</value></data>
+  <data name="GameTutorialMatchHint" xml:space="preserve"><value>¡Hay coincidencia con el ensayo anterior! Pulsa el canal correspondiente.</value></data>
+  <data name="GameTutorialCheckHint" xml:space="preserve"><value>¿Coincide con el estímulo de 1 paso atrás?</value></data>
+  <data name="GameCompareFormat" xml:space="preserve"><value>Compara con {0} pasos atrás</value></data>
+  <data name="BoardGetReady" xml:space="preserve"><value>PREPÁRATE</value></data>
+  <data name="BoardPausedTitle" xml:space="preserve"><value>PAUSA</value></data>
+  <data name="BoardPausedHint" xml:space="preserve"><value>Pulsa Espacio o Reanudar</value></data>
+
+  <!-- Motor Adaptativo -->
+  <data name="AdaptiveNoModalities" xml:space="preserve"><value>Sin modalidades evaluadas.</value></data>
+  <data name="AdaptiveFixedN" xml:space="preserve"><value>Nivel N fijo (adaptativo desactivado).</value></data>
+  <data name="AdaptiveLevelUpFormat" xml:space="preserve"><value>Precisión combinada {0:P0} (≥ {1:P0}). ¡Subes a {2}-Back!</value></data>
+  <data name="AdaptiveMaxLevelFormat" xml:space="preserve"><value>Nivel máximo ({0}-Back) alcanzado con {1:P0}.</value></data>
+  <data name="AdaptiveLevelDownFormat" xml:space="preserve"><value>Precisión bajo {0:P0}. Ajuste adaptativo a {1}-Back.</value></data>
+  <data name="AdaptiveStayOneBack" xml:space="preserve"><value>Se mantiene en 1-Back para consolidar la base.</value></data>
+  <data name="AdaptiveMaintainFormat" xml:space="preserve"><value>Buen progreso ({0:P0}). Consolida {1}-Back en el siguiente bloque.</value></data>
+  <data name="AdaptiveSpeedUpFormat" xml:space="preserve"><value> ⚡ Auto-Velocidad: pausa reducida {0} → {1} ms.</value></data>
+  <data name="AdaptiveSpeedDownFormat" xml:space="preserve"><value> Ritmo suavizado {0} → {1} ms.</value></data>
+
+  <!-- Summary -->
+  <data name="SummaryTitle" xml:space="preserve"><value>Resumen de Sesión</value></data>
+  <data name="SummaryDefaultHeadline" xml:space="preserve"><value>Bloque Completado</value></data>
+  <data name="SummaryLevelUpFormat" xml:space="preserve"><value>¡Nivel Superado! N = {0} → {1}</value></data>
+  <data name="SummaryLevelDownFormat" xml:space="preserve"><value>Ajuste Adaptativo: N = {0} → {1}</value></data>
+  <data name="SummaryMaintainFormat" xml:space="preserve"><value>Nivel Consolidado: {0}-Back</value></data>
+  <data name="SummaryTutorialSubtitle" xml:space="preserve"><value>Práctica Tutorial · Dual 1-Back</value></data>
+  <data name="SummaryHistoryPrefix" xml:space="preserve"><value>Historial</value></data>
+  <data name="SummaryNextBlockFormat" xml:space="preserve"><value>Siguiente Bloque ({0}-Back)</value></data>
+  <data name="SummaryGoToDual2" xml:space="preserve"><value>Ir al Entrenamiento Dual 2-Back</value></data>
+  <data name="SummaryRetrainFormat" xml:space="preserve"><value>Reentrenar ({0} · {1}-Back)</value></data>
+  <data name="SummaryHomeButton" xml:space="preserve"><value>Inicio</value></data>
+  <data name="SummaryBackToStats" xml:space="preserve"><value>Volver a Progreso</value></data>
+  <data name="SummaryFinish" xml:space="preserve"><value>Finalizar</value></data>
+  <data name="SummaryExtraBlock" xml:space="preserve"><value>Nuevo Bloque Extra</value></data>
+  <data name="SummaryEndGuided" xml:space="preserve"><value>Terminar Sesión Guiada</value></data>
+  <data name="SummaryStartGuidedBlockFormat" xml:space="preserve"><value>Empezar Bloque {0}/{1} ({2}-Back)</value></data>
+  <data name="SummaryGuidedBlockDoneFormat" xml:space="preserve"><value>Sesión Diaria · Bloque {0}/{1} completado</value></data>
+  <data name="SummaryGuidedRestPausedFormat" xml:space="preserve"><value>Descanso en pausa ({0} s restantes)</value></data>
+  <data name="SummaryGuidedRestRunningFormat" xml:space="preserve"><value>Siguiente bloque automático en {0} s…</value></data>
+  <data name="SummaryPauseRest" xml:space="preserve"><value>Pausar descanso</value></data>
+  <data name="SummaryResumeRest" xml:space="preserve"><value>Reanudar descanso</value></data>
+  <data name="SummaryGuidedCompletedFormat" xml:space="preserve"><value>🏆 ¡Sesión Diaria Completada! ({0}/{1} bloques)</value></data>
+  <data name="SummaryGuidedFinalStatsFormat" xml:space="preserve"><value>Precisión global: {0:P0} · d' medio: {1:F2} · Máximo N: {2}-Back · Tiempo total: {3}</value></data>
+  <data name="SummaryKeyboardHint" xml:space="preserve"><value>Teclado: Enter = Siguiente bloque · Esc = Inicio</value></data>
+  <data name="SummaryHistoryKeyboardHint" xml:space="preserve"><value>Teclado: Enter = Reentrenar esta configuración · Esc = Volver</value></data>
+  <data name="SummaryLureTitle" xml:space="preserve"><value>⚡ Resistencia a Trampas (Lures N±1)</value></data>
+  <data name="SummaryLureDetailFormat" xml:space="preserve"><value>{0} de {1} trampas N±1 ignoradas · {2} falsas alarmas por lure</value></data>
+  <data name="SummaryAccuracyLabel" xml:space="preserve"><value>Precisión Jaeggi</value></data>
+  <data name="SummaryDPrimeLabel" xml:space="preserve"><value>Sensibilidad d'</value></data>
+  <data name="SummaryReactionLabel" xml:space="preserve"><value>Reacción Media</value></data>
+  <data name="SummaryBreakdownTitle" xml:space="preserve"><value>Desglose por Modalidad</value></data>
+  <data name="SummaryMatrixFormat" xml:space="preserve"><value>✓ {0}  ·  ✗ {1} omis.  ·  ⚠ {2} FA</value></data>
+  <data name="SummaryTimelineTitle" xml:space="preserve"><value>Línea de Tiempo de Ensayos</value></data>
+  <data name="SummaryTimelineLegend" xml:space="preserve"><value>W = Calentamiento · ✓ = Acierto · ✗ = Error · L = Lure resistido · · = Rechazo correcto</value></data>
+  <data name="SummaryWarmupTooltip" xml:space="preserve"><value>Calentamiento</value></data>
+  <data name="SummaryTrialTooltipFormat" xml:space="preserve"><value>Ensayo #{0}</value></data>
+  <data name="SummaryNewAchievementsPrefix" xml:space="preserve"><value>¡Logros desbloqueados! </value></data>
+
+  <!-- Stats -->
   <data name="StatsHeaderEyebrow" xml:space="preserve"><value>ANALÍTICA COGNITIVA</value></data>
   <data name="StatsHeaderTitle" xml:space="preserve"><value>Progreso y Métricas</value></data>
+  <data name="StatsFilterAll" xml:space="preserve"><value>Todos</value></data>
+  <data name="StatsKpiPeakN" xml:space="preserve"><value>Máximo N</value></data>
+  <data name="StatsKpiAvgDPrime" xml:space="preserve"><value>d' Medio</value></data>
+  <data name="StatsKpiAccuracy" xml:space="preserve"><value>Precisión</value></data>
+  <data name="StatsKpiBestStreak" xml:space="preserve"><value>Mejor Racha</value></data>
+  <data name="StatsGlobalLureTitle" xml:space="preserve"><value>⚡ Resistencia Global a Trampas (Lures N±1)</value></data>
+  <data name="StatsGlobalLureDetailFormat" xml:space="preserve"><value>{0} de {1} trampas N±1 resistidas · {2} FA</value></data>
+  <data name="StatsChartTitle" xml:space="preserve"><value>Evolución de Nivel N y Sensibilidad d'</value></data>
+  <data name="StatsChartEmpty" xml:space="preserve"><value>Completa al menos un bloque para visualizar tu curva de progreso.</value></data>
+  <data name="StatsChartLegendN" xml:space="preserve"><value>Nivel N</value></data>
+  <data name="StatsChartLegendDPrime" xml:space="preserve"><value>Sensibilidad d'</value></data>
+  <data name="StatsHeatmapTitle" xml:space="preserve"><value>Constancia (Últimos 90 días)</value></data>
+  <data name="StatsHeatmapHint" xml:space="preserve"><value>Toca o pasa el cursor sobre cualquier día para ver el detalle</value></data>
+  <data name="StatsHeatmapNoBlocks" xml:space="preserve"><value>Sin bloques</value></data>
+  <data name="StatsHeatmapOneBlock" xml:space="preserve"><value>1 bloque</value></data>
+  <data name="StatsHeatmapMultiBlocksFormat" xml:space="preserve"><value>{0} bloques</value></data>
+  <data name="StatsExportTitle" xml:space="preserve"><value>Exportación Científica y Respaldo</value></data>
+  <data name="StatsExportCsv" xml:space="preserve"><value>Exportar CSV</value></data>
+  <data name="StatsExportJson" xml:space="preserve"><value>Respaldo JSON</value></data>
+  <data name="StatsImportJson" xml:space="preserve"><value>Importar JSON</value></data>
+  <data name="StatsShare" xml:space="preserve"><value>Compartir</value></data>
+  <data name="StatsAchievementsTitle" xml:space="preserve"><value>Logros Cognitivos</value></data>
+  <data name="StatsRecentSessionsTitle" xml:space="preserve"><value>Sesiones Recientes</value></data>
+  <data name="StatsTotalsFormat" xml:space="preserve"><value>{0} totales</value></data>
+  <data name="StatsHistoryTapHint" xml:space="preserve"><value>Toca cualquier sesión para inspeccionar su desglose completo y línea de tiempo.</value></data>
+  <data name="StatsCsvExportedFormat" xml:space="preserve"><value>CSV exportado: {0} y {1}</value></data>
+  <data name="StatsJsonExportedFormat" xml:space="preserve"><value>Respaldo JSON guardado: {0}</value></data>
+  <data name="StatsShareNoFile" xml:space="preserve"><value>Exporta primero un archivo CSV o JSON para compartirlo.</value></data>
+  <data name="StatsShareTitle" xml:space="preserve"><value>Exportación N-Back Focus</value></data>
+  <data name="StatsImportPickerTitle" xml:space="preserve"><value>Seleccionar respaldo JSON de N-Back Focus</value></data>
+  <data name="StatsImportCompletedFormat" xml:space="preserve"><value>Importación completada: {0} sesiones nuevas, {1} duplicadas omitidas, {2} logros.</value></data>
+  <data name="StatsImportErrorFormat" xml:space="preserve"><value>Error al importar respaldo JSON: {0}</value></data>
+
+  <!-- Settings -->
   <data name="SettingsHeaderEyebrow" xml:space="preserve"><value>CONFIGURACIÓN Y PERFILES</value></data>
   <data name="SettingsHeaderTitle" xml:space="preserve"><value>Ajustes</value></data>
   <data name="SettingsActiveProfile" xml:space="preserve"><value>Perfil Activo</value></data>
+  <data name="SettingsSelectProfileTitle" xml:space="preserve"><value>Seleccionar perfil</value></data>
+  <data name="SettingsNewProfilePlaceholder" xml:space="preserve"><value>Nombre del nuevo perfil…</value></data>
+  <data name="SettingsDailyGoalFormat" xml:space="preserve"><value>Meta diaria: {0} bloques</value></data>
   <data name="SettingsAudioSection" xml:space="preserve"><value>Audio y Estímulos Sonoros</value></data>
+  <data name="SettingsAudioPackTitle" xml:space="preserve"><value>Pack de audio</value></data>
+  <data name="SettingsAudioPackLettersEs" xml:space="preserve"><value>Letras (Español: C, H, K, L, Q, R, S, T)</value></data>
+  <data name="SettingsAudioPackLettersEn" xml:space="preserve"><value>Letras (Inglés — Estándar Jaeggi)</value></data>
+  <data name="SettingsAudioPackNumbers" xml:space="preserve"><value>Números (1 – 8)</value></data>
+  <data name="SettingsAudioPackTones" xml:space="preserve"><value>Tonos Musicales (Síntesis PCM)</value></data>
+  <data name="SettingsVolumeFormat" xml:space="preserve"><value>Volumen: {0:P0}</value></data>
+  <data name="SettingsSfxLabel" xml:space="preserve"><value>Efectos sutiles (ticks y feedback)</value></data>
+  <data name="SettingsVisualOverlayLabel" xml:space="preserve"><value>Mostrar estímulo de audio en el centro (accesibilidad)</value></data>
+  <data name="SettingsSilentModeLabel" xml:space="preserve"><value>Modo silencioso (sin voz/tonos, solo pista visual)</value></data>
+  <data name="SettingsHapticsLabel" xml:space="preserve"><value>Vibración háptica (móvil)</value></data>
   <data name="SettingsEngineSection" xml:space="preserve"><value>Reglas del Motor N-Back</value></data>
+  <data name="SettingsBaseTrialsFormat" xml:space="preserve"><value>Ensayos base por bloque: {0} (+N)</value></data>
+  <data name="SettingsStimulusMsFormat" xml:space="preserve"><value>Duración estímulo visible: {0} ms</value></data>
+  <data name="SettingsIsiMsFormat" xml:space="preserve"><value>Pausa entre estímulos (ISI): {0} ms</value></data>
+  <data name="SettingsLureRateFormat" xml:space="preserve"><value>Trampas de interferencia (Lures N±1): {0}%</value></data>
+  <data name="SettingsAdaptiveLabel" xml:space="preserve"><value>Dificultad adaptativa automática (Jaeggi)</value></data>
+  <data name="SettingsAutoSpeedLabel" xml:space="preserve"><value>Auto-Velocidad (ISI adaptativo según dominio)</value></data>
+  <data name="SettingsRealtimeFeedbackLabel" xml:space="preserve"><value>Feedback en tiempo real (desactivar = Modo Clínico)</value></data>
+  <data name="SettingsGrid4x4Label" xml:space="preserve"><value>Cuadrícula avanzada 4×4 (16 celdas)</value></data>
   <data name="SettingsInputThemeSection" xml:space="preserve"><value>Atajos de Teclado, Idioma y Apariencia</value></data>
   <data name="SettingsLanguageLabel" xml:space="preserve"><value>Idioma de interfaz</value></data>
+  <data name="SettingsThemeLabel" xml:space="preserve"><value>Tema visual</value></data>
   <data name="SettingsSaveButton" xml:space="preserve"><value>Guardar Configuración</value></data>
   <data name="SettingsSavedStatus" xml:space="preserve"><value>Configuración guardada correctamente.</value></data>
   <data name="SettingsTestAudioButton" xml:space="preserve"><value>Probar Sonido del Pack</value></data>
   <data name="SettingsCreateProfileButton" xml:space="preserve"><value>Crear</value></data>
   <data name="SettingsEmptyProfileError" xml:space="preserve"><value>Escribe un nombre para el nuevo perfil.</value></data>
   <data name="SettingsProfileCreatedFormat" xml:space="preserve"><value>Perfil '{0}' creado y activado.</value></data>
+  <data name="SettingsActiveProfileFormat" xml:space="preserve"><value>Perfil activo: {0}</value></data>
   <data name="SettingsPlayingSampleFormat" xml:space="preserve"><value>Reproduciendo estímulo: {0}</value></data>
-  <data name="SummaryNextBlockFormat" xml:space="preserve"><value>Siguiente Bloque ({0}-Back)</value></data>
-  <data name="SummaryHomeButton" xml:space="preserve"><value>Inicio</value></data>
-  <data name="SummaryBackToStats" xml:space="preserve"><value>Volver a Progreso</value></data>
-  <data name="SummaryAccuracyLabel" xml:space="preserve"><value>Precisión Jaeggi</value></data>
-  <data name="SummaryDPrimeLabel" xml:space="preserve"><value>Sensibilidad d'</value></data>
-  <data name="SummaryReactionLabel" xml:space="preserve"><value>Reacción Media</value></data>
-  <data name="SummaryBreakdownTitle" xml:space="preserve"><value>Desglose por Modalidad</value></data>
-  <data name="SummaryTimelineTitle" xml:space="preserve"><value>Línea de Tiempo de Ensayos</value></data>
+
+  <!-- Tutorial -->
+  <data name="TutorialEyebrow" xml:space="preserve"><value>GUÍA RÁPIDA · 45 SEGUNDOS</value></data>
+  <data name="TutorialHeadline" xml:space="preserve"><value>Cómo jugar Dual N-Back</value></data>
+  <data name="TutorialStep1Title" xml:space="preserve"><value>1. Dos canales al mismo tiempo</value></data>
+  <data name="TutorialStep1Body" xml:space="preserve"><value>En cada paso verás iluminarse una casilla en la cuadrícula 3×3 y escucharás simultáneamente una letra (o tono).</value></data>
+  <data name="TutorialStep2Title" xml:space="preserve"><value>2. Compara con N pasos atrás</value></data>
+  <data name="TutorialStep2Body" xml:space="preserve"><value>• En 1-Back comparas con el estímulo inmediatamente anterior.&#x0a;• En 2-Back comparas con el estímulo de hace 2 pasos.&#x0a;• Mantén la mirada en la cruz central (+) para entrenar tu visión periférica.</value></data>
+  <data name="TutorialStep3Title" xml:space="preserve"><value>3. Pulsa solo cuando haya coincidencia</value></data>
+  <data name="TutorialStep3Body" xml:space="preserve"><value>• Pulsa [A] (o Posición) si la casilla coincide con la de hace N pasos.&#x0a;• Pulsa [L] (o Audio) si el sonido coincide con el de hace N pasos.&#x0a;• Si coinciden ambos a la vez, pulsa los dos. Si no coincide ninguno, no pulses nada.</value></data>
+  <data name="TutorialAdaptiveTip" xml:space="preserve"><value>Dificultad adaptativa: Si logras ≥ 80% de precisión, subirás automáticamente a N+1. Si bajas de 50%, el motor ajustará a N-1 para mantenerte siempre en tu zona óptima de esfuerzo.</value></data>
+  <data name="TutorialBackButton" xml:space="preserve"><value>Volver</value></data>
+  <data name="TutorialStartPracticeButton" xml:space="preserve"><value>Probar Práctica 1-Back</value></data>
+
+  <!-- Logros -->
+  <data name="Ach_first_session_Title" xml:space="preserve"><value>Primer Paso</value></data>
+  <data name="Ach_first_session_Desc" xml:space="preserve"><value>Completa tu primer bloque de entrenamiento N-Back.</value></data>
+  <data name="Ach_precision_90_Title" xml:space="preserve"><value>Enfoque Láser</value></data>
+  <data name="Ach_precision_90_Desc" xml:space="preserve"><value>Alcanza al menos 90% de precisión combinada en un bloque.</value></data>
+  <data name="Ach_precision_100_Title" xml:space="preserve"><value>Bloque Perfecto</value></data>
+  <data name="Ach_precision_100_Desc" xml:space="preserve"><value>Logra 100% de precisión en un bloque (N ≥ 2).</value></data>
+  <data name="Ach_dual_n3_Title" xml:space="preserve"><value>Dual 3-Back</value></data>
+  <data name="Ach_dual_n3_Desc" xml:space="preserve"><value>Supera un bloque Dual 3-Back con ≥ 80% de precisión.</value></data>
+  <data name="Ach_dual_n4_Title" xml:space="preserve"><value>Dual 4-Back</value></data>
+  <data name="Ach_dual_n4_Desc" xml:space="preserve"><value>Supera un bloque Dual 4-Back con ≥ 80% de precisión.</value></data>
+  <data name="Ach_dual_n5_Title" xml:space="preserve"><value>Maestro Dual 5-Back</value></data>
+  <data name="Ach_dual_n5_Desc" xml:space="preserve"><value>Supera un bloque Dual 5-Back con ≥ 80% de precisión.</value></data>
+  <data name="Ach_triple_explorer_Title" xml:space="preserve"><value>Mente Triple</value></data>
+  <data name="Ach_triple_explorer_Desc" xml:space="preserve"><value>Completa un bloque de Triple N-Back (Posición + Audio + Color).</value></data>
+  <data name="Ach_quad_master_Title" xml:space="preserve"><value>Desafío Quad</value></data>
+  <data name="Ach_quad_master_Desc" xml:space="preserve"><value>Completa un bloque de Quad N-Back (4 modalidades simultáneas).</value></data>
+  <data name="Ach_lure_slayer_Title" xml:space="preserve"><value>Inmune a Trampas</value></data>
+  <data name="Ach_lure_slayer_Desc" xml:space="preserve"><value>Supera un bloque con interferencia (Lures) y ≥ 75% de precisión.</value></data>
+  <data name="Ach_streak_3_Title" xml:space="preserve"><value>Constancia (3 días)</value></data>
+  <data name="Ach_streak_3_Desc" xml:space="preserve"><value>Mantén una racha de entrenamiento de 3 días seguidos.</value></data>
+  <data name="Ach_streak_7_Title" xml:space="preserve"><value>Semana Imparable</value></data>
+  <data name="Ach_streak_7_Desc" xml:space="preserve"><value>Mantén una racha de entrenamiento de 7 días seguidos.</value></data>
+  <data name="Ach_blocks_25_Title" xml:space="preserve"><value>Atleta Cognitivo</value></data>
+  <data name="Ach_blocks_25_Desc" xml:space="preserve"><value>Completa 25 bloques de entrenamiento en total.</value></data>
+  <data name="Ach_arithmetic_master_Title" xml:space="preserve"><value>Cálculo en Vuelo</value></data>
+  <data name="Ach_arithmetic_master_Desc" xml:space="preserve"><value>Supera un bloque de Dual + Aritmética con ≥ 75% de precisión.</value></data>
+  <data name="Ach_speed_demon_Title" xml:space="preserve"><value>Reflejo Relámpago</value></data>
+  <data name="Ach_speed_demon_Desc" xml:space="preserve"><value>Domina Auto-Velocidad por debajo de 1.8 s de pausa con ≥ 85%.</value></data>
 </root>

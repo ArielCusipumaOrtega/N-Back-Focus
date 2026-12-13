@@ -40,22 +40,22 @@ public partial class SummaryViewModel : ObservableObject
         _appState = appState;
         _keyboard = keyboard;
 
-        OutcomeHeadline = "Bloque Completado";
+        OutcomeHeadline = L.Get("SummaryDefaultHeadline");
         OutcomeReason = string.Empty;
         OutcomeAccentColor = Color.FromArgb("#38BDF8");
         ModeSubtitle = string.Empty;
         CombinedAccuracyText = "0%";
         CombinedDPrimeText = "0.00";
         AvgReactionText = "—";
-        NextNButtonText = "Siguiente Bloque";
-        BackButtonText = "Inicio";
+        NextNButtonText = L.Format("SummaryNextBlockFormat", 2);
+        BackButtonText = L.Get("SummaryHomeButton");
         NewAchievementsText = string.Empty;
         LureResistanceRateText = "—";
         LureResistanceDetailText = string.Empty;
-        KeyboardHintText = "Teclado: Enter = Siguiente bloque · Esc = Inicio";
+        KeyboardHintText = L.Get("SummaryKeyboardHint");
         GuidedBannerTitle = string.Empty;
         GuidedBannerDetail = string.Empty;
-        GuidedPauseButtonText = "Pausar descanso";
+        GuidedPauseButtonText = L.Get("SummaryPauseRest");
         GuidedFinalStatsText = string.Empty;
     }
 
@@ -117,7 +117,7 @@ public partial class SummaryViewModel : ObservableObject
 
         _restSecondsRemaining = workout.RestSeconds;
         _isRestPaused = false;
-        GuidedPauseButtonText = "Pausar descanso";
+        GuidedPauseButtonText = L.Get("SummaryPauseRest");
         UpdateGuidedRestLabels(workout);
 
         _restTimer = dispatcher.CreateTimer();
@@ -154,10 +154,10 @@ public partial class SummaryViewModel : ObservableObject
 
     private void UpdateGuidedRestLabels(Core.Session.GuidedWorkoutState workout)
     {
-        GuidedBannerTitle = $"Sesión Diaria · Bloque {workout.CompletedBlocks}/{workout.TotalBlocks} completado";
+        GuidedBannerTitle = L.Format("SummaryGuidedBlockDoneFormat", workout.CompletedBlocks, workout.TotalBlocks);
         GuidedBannerDetail = _isRestPaused
-            ? $"Descanso en pausa ({_restSecondsRemaining} s restantes)"
-            : $"Siguiente bloque automático en {_restSecondsRemaining} s…";
+            ? L.Format("SummaryGuidedRestPausedFormat", _restSecondsRemaining)
+            : L.Format("SummaryGuidedRestRunningFormat", _restSecondsRemaining);
         GuidedRestProgress = Math.Clamp(1.0 - (double)_restSecondsRemaining / workout.RestSeconds, 0.0, 1.0);
     }
 
@@ -192,11 +192,11 @@ public partial class SummaryViewModel : ObservableObject
             return;
 
         _isHistoricalView = false;
-        BackButtonText = "Inicio";
-        KeyboardHintText = "Teclado: Enter = Siguiente bloque · Esc = Inicio";
+        BackButtonText = L.Get("SummaryHomeButton");
+        KeyboardHintText = L.Get("SummaryKeyboardHint");
 
         ModeSubtitle = _appState.IsTutorialSession
-            ? "Práctica Tutorial · Dual 1-Back"
+            ? L.Get("SummaryTutorialSubtitle")
             : $"{result.Config.Mode.ToDisplayName()} · {result.Config.NLevel}-Back · {result.DurationSeconds}s";
 
         ApplyOutcomeBanner(result.AdaptiveDecision.Outcome, result.AdaptiveDecision.PreviousN, result.AdaptiveDecision.NextN, result.AdaptiveDecision.Reason);
@@ -208,8 +208,8 @@ public partial class SummaryViewModel : ObservableObject
             : "—";
 
         NextNButtonText = _appState.IsTutorialSession
-            ? "Ir al Entrenamiento Dual 2-Back"
-            : $"Siguiente Bloque ({result.AdaptiveDecision.NextN}-Back)";
+            ? L.Get("SummaryGoToDual2")
+            : L.Format("SummaryNextBlockFormat", result.AdaptiveDecision.NextN);
 
         _nextPlayConfig = _appState.IsTutorialSession
             ? SessionConfig.CreateDefault(GameModePreset.Dual, nLevel: 2)
@@ -230,8 +230,8 @@ public partial class SummaryViewModel : ObservableObject
                 IsGuidedWorkoutCompleted = false;
                 _restSecondsRemaining = workout.RestSeconds;
                 UpdateGuidedRestLabels(workout);
-                NextNButtonText = $"Empezar Bloque {workout.CurrentBlockNumber}/{workout.TotalBlocks} ({result.AdaptiveDecision.NextN}-Back)";
-                BackButtonText = "Terminar Sesión Guiada";
+                NextNButtonText = L.Format("SummaryStartGuidedBlockFormat", workout.CurrentBlockNumber, workout.TotalBlocks, result.AdaptiveDecision.NextN);
+                BackButtonText = L.Get("SummaryEndGuided");
             }
             else
             {
@@ -239,11 +239,15 @@ public partial class SummaryViewModel : ObservableObject
                 IsGuidedWorkoutCompleted = true;
                 var summary = workout.BuildSummary();
                 var dur = TimeSpan.FromSeconds(summary.TotalDurationSeconds);
-                GuidedBannerTitle = $"🏆 ¡Sesión Diaria Completada! ({summary.CompletedBlocks}/{summary.TotalPlannedBlocks} bloques)";
-                GuidedFinalStatsText =
-                    $"Precisión global: {summary.AverageAccuracy:P0} · d' medio: {summary.AverageDPrime:F2} · Máximo N: {summary.PeakNLevel}-Back · Tiempo total: {dur:mm\\:ss}";
-                NextNButtonText = "Nuevo Bloque Extra";
-                BackButtonText = "Finalizar";
+                GuidedBannerTitle = L.Format("SummaryGuidedCompletedFormat", summary.CompletedBlocks, summary.TotalPlannedBlocks);
+                GuidedFinalStatsText = L.Format(
+                    "SummaryGuidedFinalStatsFormat",
+                    summary.AverageAccuracy,
+                    summary.AverageDPrime,
+                    summary.PeakNLevel,
+                    dur.ToString(@"mm\:ss"));
+                NextNButtonText = L.Get("SummaryExtraBlock");
+                BackButtonText = L.Get("SummaryFinish");
                 _appState.ActiveGuidedWorkout = null;
             }
         }
@@ -266,7 +270,7 @@ public partial class SummaryViewModel : ObservableObject
         {
             if (t.TrialIndex < result.Config.NLevel)
             {
-                TrialTimeline.Add(new TrialTimelineItem(t.TrialIndex + 1, "W", Color.FromArgb("#475569"), "Calentamiento"));
+                TrialTimeline.Add(new TrialTimelineItem(t.TrialIndex + 1, "W", Color.FromArgb("#475569"), L.Get("SummaryWarmupTooltip")));
                 continue;
             }
 
@@ -283,18 +287,19 @@ public partial class SummaryViewModel : ObservableObject
                         : Color.FromArgb("#334155");
 
             string label = anyError ? "✗" : anyHit ? "✓" : isLure ? "L" : "·";
-            TrialTimeline.Add(new TrialTimelineItem(t.TrialIndex + 1, label, badge, $"Ensayo #{t.TrialIndex + 1}"));
+            TrialTimeline.Add(new TrialTimelineItem(t.TrialIndex + 1, label, badge, L.Format("SummaryTrialTooltipFormat", t.TrialIndex + 1)));
         }
 
         var unlockedKeys = _appState.LastSavedOutcome?.NewlyUnlockedAchievementKeys ?? [];
         HasNewAchievements = unlockedKeys.Count > 0;
         if (HasNewAchievements)
         {
+            var catalog = AchievementEvaluator.GetLocalizedCatalog();
             var names = unlockedKeys
-                .Select(k => AchievementEvaluator.Catalog.FirstOrDefault(a => a.Key == k))
+                .Select(k => catalog.FirstOrDefault(a => a.Key == k))
                 .Where(a => a is not null)
                 .Select(a => $"{a!.IconGlyph} {a.Title}");
-            NewAchievementsText = "¡Logros desbloqueados! " + string.Join(" · ", names);
+            NewAchievementsText = L.Get("SummaryNewAchievementsPrefix") + string.Join(" · ", names);
         }
         else
         {
@@ -306,12 +311,12 @@ public partial class SummaryViewModel : ObservableObject
     {
         _isHistoricalView = true;
         var s = detail.Summary;
-        BackButtonText = "Volver a Progreso";
-        NextNButtonText = $"Reentrenar ({s.Mode.ToDisplayName()} · {s.NLevel}-Back)";
-        KeyboardHintText = "Teclado: Enter = Reentrenar esta configuración · Esc = Volver";
+        BackButtonText = L.Get("SummaryBackToStats");
+        NextNButtonText = L.Format("SummaryRetrainFormat", s.Mode.ToDisplayName(), s.NLevel);
+        KeyboardHintText = L.Get("SummaryHistoryKeyboardHint");
 
         var localDate = s.StartedAtUtc.ToLocalTime();
-        ModeSubtitle = $"Historial · {localDate:dd MMM yyyy HH:mm} · {s.Mode.ToDisplayName()} · {s.NLevel}-Back · {s.DurationSeconds}s";
+        ModeSubtitle = $"{L.Get("SummaryHistoryPrefix")} · {localDate.ToString("dd MMM yyyy HH:mm", L.CurrentCulture)} · {s.Mode.ToDisplayName()} · {s.NLevel}-Back · {s.DurationSeconds}s";
 
         ApplyOutcomeBanner(s.AdaptiveOutcome, s.NLevel, s.NextNLevel, s.AdaptiveReason);
 
@@ -348,7 +353,7 @@ public partial class SummaryViewModel : ObservableObject
         {
             if (t.TrialIndex < s.NLevel)
             {
-                TrialTimeline.Add(new TrialTimelineItem(t.TrialIndex + 1, "W", Color.FromArgb("#475569"), "Calentamiento"));
+                TrialTimeline.Add(new TrialTimelineItem(t.TrialIndex + 1, "W", Color.FromArgb("#475569"), L.Get("SummaryWarmupTooltip")));
                 continue;
             }
 
@@ -372,7 +377,7 @@ public partial class SummaryViewModel : ObservableObject
                         : Color.FromArgb("#334155");
 
             string label = anyError ? "✗" : anyHit ? "✓" : isLure ? "L" : "·";
-            TrialTimeline.Add(new TrialTimelineItem(t.TrialIndex + 1, label, badge, $"Ensayo #{t.TrialIndex + 1}"));
+            TrialTimeline.Add(new TrialTimelineItem(t.TrialIndex + 1, label, badge, L.Format("SummaryTrialTooltipFormat", t.TrialIndex + 1)));
         }
 
         HasNewAchievements = false;
@@ -386,15 +391,15 @@ public partial class SummaryViewModel : ObservableObject
         switch (outcome)
         {
             case AdaptiveOutcome.LevelUp:
-                OutcomeHeadline = $"¡Nivel Superado! N = {prevN} → {nextN}";
+                OutcomeHeadline = L.Format("SummaryLevelUpFormat", prevN, nextN);
                 OutcomeAccentColor = Color.FromArgb("#10B981");
                 break;
             case AdaptiveOutcome.LevelDown:
-                OutcomeHeadline = $"Ajuste Adaptativo: N = {prevN} → {nextN}";
+                OutcomeHeadline = L.Format("SummaryLevelDownFormat", prevN, nextN);
                 OutcomeAccentColor = Color.FromArgb("#F59E0B");
                 break;
             default:
-                OutcomeHeadline = $"Nivel Consolidado: {nextN}-Back";
+                OutcomeHeadline = L.Format("SummaryMaintainFormat", nextN);
                 OutcomeAccentColor = Color.FromArgb("#38BDF8");
                 break;
         }
@@ -410,7 +415,7 @@ public partial class SummaryViewModel : ObservableObject
                 ModalityName: m.Modality.ToShortName(),
                 AccuracyText: m.JaeggiAccuracy.ToString("P0"),
                 DPrimeText: $"d' {m.DPrime:F2}",
-                MatrixText: $"✓ {m.Hits}  ·  ✗ {m.Misses} omis.  ·  ⚠ {m.FalseAlarms} FA",
+                MatrixText: L.Format("SummaryMatrixFormat", m.Hits, m.Misses, m.FalseAlarms),
                 ReactionTimeText: m.AvgReactionTimeMs.HasValue ? $"{Math.Round(m.AvgReactionTimeMs.Value)} ms" : "—",
                 AccuracyRatio: m.JaeggiAccuracy));
         }
@@ -422,7 +427,7 @@ public partial class SummaryViewModel : ObservableObject
         if (summary.HasLures && summary.ResistanceRate.HasValue)
         {
             LureResistanceRateText = summary.ResistanceRate.Value.ToString("P0");
-            LureResistanceDetailText = $"{summary.LuresResisted} de {summary.TotalLuresPresented} trampas N±1 ignoradas · {summary.LureFalseAlarms} falsas alarmas por lure";
+            LureResistanceDetailText = L.Format("SummaryLureDetailFormat", summary.LuresResisted, summary.TotalLuresPresented, summary.LureFalseAlarms);
         }
         else
         {
@@ -438,7 +443,7 @@ public partial class SummaryViewModel : ObservableObject
             return;
 
         _isRestPaused = !_isRestPaused;
-        GuidedPauseButtonText = _isRestPaused ? "Reanudar descanso" : "Pausar descanso";
+        GuidedPauseButtonText = _isRestPaused ? L.Get("SummaryResumeRest") : L.Get("SummaryPauseRest");
         UpdateGuidedRestLabels(workout);
     }
 

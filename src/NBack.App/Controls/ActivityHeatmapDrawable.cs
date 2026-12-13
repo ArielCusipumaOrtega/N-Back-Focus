@@ -1,4 +1,5 @@
 using NBack.Core.Analytics;
+using NBack.Core.Localization;
 
 namespace NBack.App.Controls;
 
@@ -106,19 +107,20 @@ public sealed class ActivityHeatmapDrawable : IDrawable
 
         // Pie de tooltip interactivo (sin tapar las celdas)
         float footerY = dirtyRect.Height - 20f;
+        var loc = LocalizedStrings.Current;
         if (SelectedIndex is int sel && sel >= 0 && sel < _cells.Count)
         {
             var pt = _cells[sel].Point;
             string countText = pt.SessionCount switch
             {
-                0 => "Sin bloques",
-                1 => "1 bloque",
-                _ => $"{pt.SessionCount} bloques"
+                0 => loc.Get("StatsHeatmapNoBlocks"),
+                1 => loc.Get("StatsHeatmapOneBlock"),
+                _ => loc.Format("StatsHeatmapMultiBlocksFormat", pt.SessionCount)
             };
             canvas.FontColor = Color.FromArgb("#38BDF8");
             canvas.FontSize = 11.5f;
             canvas.DrawString(
-                $"{pt.Date:dd MMM yyyy} · {countText}",
+                $"{pt.Date.ToString("dd MMM yyyy", loc.CurrentCulture)} · {countText}",
                 0, footerY, dirtyRect.Width, 18,
                 HorizontalAlignment.Center, VerticalAlignment.Center);
         }
@@ -127,7 +129,7 @@ public sealed class ActivityHeatmapDrawable : IDrawable
             canvas.FontColor = IsDarkTheme ? Color.FromArgb("#64748B") : Color.FromArgb("#64748B");
             canvas.FontSize = 10.5f;
             canvas.DrawString(
-                "Toca o pasa el cursor sobre cualquier día para ver el detalle",
+                loc.Get("StatsHeatmapHint"),
                 0, footerY, dirtyRect.Width, 18,
                 HorizontalAlignment.Center, VerticalAlignment.Center);
         }

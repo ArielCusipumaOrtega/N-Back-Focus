@@ -1,3 +1,4 @@
+using NBack.Core.Localization;
 using NBack.Core.Models;
 
 namespace NBack.Core.Engine;
@@ -17,26 +18,26 @@ public sealed class AdaptiveDifficultyEngine
         IReadOnlyList<ModalityScore> modalityScores,
         double combinedAccuracy)
     {
+        var loc = LocalizedStrings.Current;
         int currentN = config.NLevel;
         int currentIsi = config.InterStimulusMs;
 
         if (modalityScores.Count == 0)
         {
-            return new AdaptiveDecision(currentN, currentN, AdaptiveOutcome.Maintain, "Sin modalidades evaluadas.", currentIsi, currentIsi);
+            return new AdaptiveDecision(currentN, currentN, AdaptiveOutcome.Maintain, loc.Get("AdaptiveNoModalities"), currentIsi, currentIsi);
         }
 
         const double eps = 1e-9;
         double minModalityAcc = modalityScores.Min(m => m.JaeggiAccuracy);
         double floorForLevelUp = Math.Max(0.0, config.LevelUpThreshold - 0.05);
 
-        // 1. Evaluar ajuste adaptativo de N
         int nextN = currentN;
         AdaptiveOutcome outcome = AdaptiveOutcome.Maintain;
         string reason;
 
         if (!config.AdaptiveEnabled)
         {
-            reason = "Nivel N fijo (adaptativo desactivado).";
+            reason = loc.Get("AdaptiveFixedN");
         }
         else if (combinedAccuracy + eps >= config.LevelUpThreshold && minModalityAcc + eps >= floorForLevelUp)
         {
@@ -44,11 +45,11 @@ public sealed class AdaptiveDifficultyEngine
             if (nextN > currentN)
             {
                 outcome = AdaptiveOutcome.LevelUp;
-                reason = $"Precisión combinada {combinedAccuracy:P0} (≥ {config.LevelUpThreshold:P0}). ¡Subes a {nextN}-Back!";
+                reason = loc.Format("AdaptiveLevelUpFormat", combinedAccuracy, config.LevelUpThreshold, nextN);
             }
             else
             {
-                reason = $"Nivel máximo ({MaxNLevel}-Back) alcanzado con {combinedAccuracy:P0}.";
+                reason = loc.Format("AdaptiveMaxLevelFormat", MaxNLevel, combinedAccuracy);
             }
         }
         else if (combinedAccuracy < config.LevelDownThreshold || minModalityAcc < config.LevelDownThreshold)
@@ -57,19 +58,18 @@ public sealed class AdaptiveDifficultyEngine
             if (nextN < currentN)
             {
                 outcome = AdaptiveOutcome.LevelDown;
-                reason = $"Precisión bajo {config.LevelDownThreshold:P0}. Ajuste adaptativo a {nextN}-Back.";
+                reason = loc.Format("AdaptiveLevelDownFormat", config.LevelDownThreshold, nextN);
             }
             else
             {
-                reason = "Se mantiene en 1-Back para consolidar la base.";
+                reason = loc.Get("AdaptiveStayOneBack");
             }
         }
         else
         {
-            reason = $"Buen progreso ({combinedAccuracy:P0}). Consolida {currentN}-Back en el siguiente bloque.";
+            reason = loc.Format("AdaptiveMaintainFormat", combinedAccuracy, currentN);
         }
 
-        // 2. Evaluar ajuste adaptativo de velocidad (Auto-ISI)
         int nextIsi = currentIsi;
         if (config.AdaptiveSpeedEnabled)
         {
@@ -78,7 +78,7 @@ public sealed class AdaptiveDifficultyEngine
                 nextIsi = Math.Max(config.MinInterStimulusMs, currentIsi - config.SpeedStepMs);
                 if (nextIsi < currentIsi)
                 {
-                    reason += $" ⚡ Auto-Velocidad: pausa reducida {currentIsi} → {nextIsi} ms.";
+                    reason += loc.Format("AdaptiveSpeedUpFormat", currentIsi, nextIsi);
                 }
             }
             else if (combinedAccuracy < config.LevelDownThreshold || minModalityAcc < config.LevelDownThreshold)
@@ -86,7 +86,7 @@ public sealed class AdaptiveDifficultyEngine
                 nextIsi = Math.Min(config.MaxInterStimulusMs, currentIsi + config.SpeedStepMs);
                 if (nextIsi > currentIsi)
                 {
-                    reason += $" Ritmo suavizado {currentIsi} → {nextIsi} ms.";
+                    reason += loc.Format("AdaptiveSpeedDownFormat", currentIsi, nextIsi);
                 }
             }
         }

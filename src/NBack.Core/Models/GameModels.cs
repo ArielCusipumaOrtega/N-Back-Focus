@@ -1,3 +1,5 @@
+using NBack.Core.Localization;
+
 namespace NBack.Core.Models;
 
 [Flags]
@@ -103,23 +105,23 @@ public static class ModalityExtensions
 
     public static string ToDisplayName(this GameModePreset preset) => preset switch
     {
-        GameModePreset.SinglePosition => "Single (Posición)",
-        GameModePreset.SingleAudio => "Single (Audio)",
-        GameModePreset.Dual => "Dual N-Back",
-        GameModePreset.Triple => "Triple N-Back",
-        GameModePreset.Quad => "Quad N-Back",
-        GameModePreset.DualArithmetic => "Dual + Aritmética",
-        _ => "Dual N-Back"
+        GameModePreset.SinglePosition => LocalizedStrings.Current.Get("ModeSinglePosition"),
+        GameModePreset.SingleAudio => LocalizedStrings.Current.Get("ModeSingleAudio"),
+        GameModePreset.Dual => LocalizedStrings.Current.Get("ModeDual"),
+        GameModePreset.Triple => LocalizedStrings.Current.Get("ModeTriple"),
+        GameModePreset.Quad => LocalizedStrings.Current.Get("ModeQuad"),
+        GameModePreset.DualArithmetic => LocalizedStrings.Current.Get("ModeDualArithmetic"),
+        _ => LocalizedStrings.Current.Get("ModeDual")
     };
 
     public static string ToShortName(this StimulusModality modality) => modality switch
     {
-        StimulusModality.Position => "Posición",
-        StimulusModality.Audio => "Audio",
-        StimulusModality.Color => "Color",
-        StimulusModality.Shape => "Forma",
-        StimulusModality.Arithmetic => "Aritmética",
-        _ => "Ninguno"
+        StimulusModality.Position => LocalizedStrings.Current.Get("ModalityPosition"),
+        StimulusModality.Audio => LocalizedStrings.Current.Get("ModalityAudio"),
+        StimulusModality.Color => LocalizedStrings.Current.Get("ModalityColor"),
+        StimulusModality.Shape => LocalizedStrings.Current.Get("ModalityShape"),
+        StimulusModality.Arithmetic => LocalizedStrings.Current.Get("ModalityArithmetic"),
+        _ => LocalizedStrings.Current.Get("ModalityNone")
     };
 }
 

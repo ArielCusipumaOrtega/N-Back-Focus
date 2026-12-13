@@ -1,3 +1,4 @@
+using NBack.Core.Localization;
 using NBack.Core.Models;
 using NBack.Data.Models;
 
@@ -68,7 +69,7 @@ public sealed class ProgressChartDrawable : IDrawable
             canvas.FontColor = textColor;
             canvas.FontSize = 13f;
             canvas.DrawString(
-                "Completa al menos un bloque para visualizar tu curva de progreso.",
+                LocalizedStrings.Current.Get("StatsChartEmpty"),
                 dirtyRect,
                 HorizontalAlignment.Center,
                 VerticalAlignment.Center);
@@ -179,11 +180,11 @@ public sealed class ProgressChartDrawable : IDrawable
         canvas.FillCircle(left + 6, dirtyRect.Height - 10, 4);
         canvas.FontColor = textColor;
         canvas.FontSize = 11f;
-        canvas.DrawString("Nivel N", left + 14, dirtyRect.Height - 18, 70, 16, HorizontalAlignment.Left, VerticalAlignment.Center);
+        canvas.DrawString(LocalizedStrings.Current.Get("StatsChartLegendN"), left + 14, dirtyRect.Height - 18, 70, 16, HorizontalAlignment.Left, VerticalAlignment.Center);
 
         canvas.FillColor = indigo;
         canvas.FillCircle(left + 90, dirtyRect.Height - 10, 4);
-        canvas.DrawString("Sensibilidad d'", left + 98, dirtyRect.Height - 18, 120, 16, HorizontalAlignment.Left, VerticalAlignment.Center);
+        canvas.DrawString(LocalizedStrings.Current.Get("StatsChartLegendDPrime"), left + 98, dirtyRect.Height - 18, 120, 16, HorizontalAlignment.Left, VerticalAlignment.Center);
 
         // Tooltip flotante interactivo
         if (SelectedIndex is int sel && sel >= 0 && sel < _hitPoints.Count)

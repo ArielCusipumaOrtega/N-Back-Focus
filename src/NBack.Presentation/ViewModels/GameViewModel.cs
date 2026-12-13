@@ -26,6 +26,7 @@ public partial class GameViewModel : ObservableObject
     private readonly Stopwatch _frameWatch = new();
     private bool _isActive;
     private bool _isCompleting;
+    private bool _isTicking;
 
     private bool _showVisualAudioGlyph;
     private string? _activeAudioLabel;
@@ -120,15 +121,15 @@ public partial class GameViewModel : ObservableObject
         PauseButtonText = L.PauseLabel;
 
         ModeBadgeText = _appState.IsTutorialSession
-            ? "TUTORIAL · DUAL 1-BACK"
+            ? L.Get("GameTutorialBadge")
             : _appState.ActiveGuidedWorkout is { } workout
-                ? $"SESIÓN DIARIA {workout.CurrentBlockNumber}/{workout.TotalBlocks} · {config.Mode.ToDisplayName().ToUpperInvariant()} {config.NLevel}-BACK"
+                ? L.Format("GameGuidedBadgeFormat", workout.CurrentBlockNumber, workout.TotalBlocks, config.Mode.ToDisplayName().ToUpperInvariant(), config.NLevel)
                 : $"{config.Mode.ToDisplayName().ToUpperInvariant()} · {config.NLevel}-BACK";
 
         TrialCounterText = $"00 / {config.TotalTrials:D2}";
         SessionProgress = 0;
         AudioCueText = string.Empty;
-        StatusBannerText = $"Memoriza los primeros {config.NLevel} estímulos";
+        StatusBannerText = L.Format("GameMemorizeInitialFormat", config.NLevel);
 
         ShowPositionButton = (config.ActiveModalities & StimulusModality.Position) != 0;
         ShowAudioButton = (config.ActiveModalities & StimulusModality.Audio) != 0;
@@ -223,12 +224,23 @@ public partial class GameViewModel : ObservableObject
 
     private void OnFrameTick()
     {
-        var delta = _frameWatch.Elapsed;
-        _frameWatch.Restart();
-        if (delta > TimeSpan.FromMilliseconds(100))
-            delta = TimeSpan.FromMilliseconds(100);
+        if (_isTicking)
+            return;
 
-        AdvanceFrame(delta);
+        _isTicking = true;
+        try
+        {
+            var delta = _frameWatch.Elapsed;
+            _frameWatch.Restart();
+            if (delta > TimeSpan.FromMilliseconds(100))
+                delta = TimeSpan.FromMilliseconds(100);
+
+            AdvanceFrame(delta);
+        }
+        finally
+        {
+            _isTicking = false;
+        }
     }
 
     private void PublishBoardSnapshot()
@@ -281,18 +293,18 @@ public partial class GameViewModel : ObservableObject
         {
             int left = _controller.Config.NLevel - trial.TrialIndex;
             StatusBannerText = left == 1
-                ? "Último estímulo de preparación — prepárate para responder"
-                : $"Memoriza ({displayNum}/{_controller.Config.NLevel})";
+                ? L.Get("GameLastWarmup")
+                : L.Format("GameMemorizeStepFormat", displayNum, _controller.Config.NLevel);
         }
         else if (_appState.IsTutorialSession)
         {
             StatusBannerText = trial.ExpectedMatches != StimulusModality.None
-                ? "¡Hay coincidencia con el ensayo anterior! Pulsa el canal correspondiente."
-                : "¿Coincide con el estímulo de 1 paso atrás?";
+                ? L.Get("GameTutorialMatchHint")
+                : L.Get("GameTutorialCheckHint");
         }
         else
         {
-            StatusBannerText = $"Compara con {_controller.Config.NLevel} pasos atrás";
+            StatusBannerText = L.Format("GameCompareFormat", _controller.Config.NLevel);
         }
 
         if (trial.Audio.HasValue)

@@ -35,12 +35,43 @@ public sealed class ViewModelsAndLocalizationTests : IDisposable
             Assert.Equal("en", LocalizedStrings.Current.LanguageCode);
             Assert.Equal("Train", LocalizedStrings.Current.TabTrain);
             Assert.Equal("Settings", LocalizedStrings.Current.TabSettings);
+            Assert.Equal("Position", StimulusModality.Position.ToShortName());
+            Assert.Equal("Dual + Arithmetic", GameModePreset.DualArithmetic.ToDisplayName());
             Assert.True(notifications >= 1);
         }
         finally
         {
             LocalizedStrings.Current.PropertyChanged -= Handler;
         }
+    }
+
+    [Fact]
+    public void AppResources_SpanishAndEnglishHaveCompleteKeyParity()
+    {
+        var esSet = LocalizedStrings.ResourceManager.GetResourceSet(new System.Globalization.CultureInfo("es"), createIfNotExists: true, tryParents: true)!;
+        var enSet = LocalizedStrings.ResourceManager.GetResourceSet(new System.Globalization.CultureInfo("en"), createIfNotExists: true, tryParents: false)!;
+
+        var esKeys = new HashSet<string>(StringComparer.Ordinal);
+        foreach (System.Collections.DictionaryEntry entry in esSet)
+        {
+            string key = (string)entry.Key;
+            Assert.False(string.IsNullOrWhiteSpace(entry.Value?.ToString()), $"Clave vacía en ES: {key}");
+            esKeys.Add(key);
+        }
+
+        var enKeys = new HashSet<string>(StringComparer.Ordinal);
+        foreach (System.Collections.DictionaryEntry entry in enSet)
+        {
+            string key = (string)entry.Key;
+            Assert.False(string.IsNullOrWhiteSpace(entry.Value?.ToString()), $"Clave vacía en EN: {key}");
+            enKeys.Add(key);
+        }
+
+        var missingInEn = esKeys.Except(enKeys).ToList();
+        var missingInEs = enKeys.Except(esKeys).ToList();
+        Assert.Empty(missingInEn);
+        Assert.Empty(missingInEs);
+        Assert.True(esKeys.Count >= 120, $"Se esperaban >= 120 claves localizadas, encontradas: {esKeys.Count}");
     }
 
     [Fact]

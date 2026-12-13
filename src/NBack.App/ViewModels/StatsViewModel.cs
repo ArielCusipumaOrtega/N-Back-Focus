@@ -54,6 +54,7 @@ public partial class StatsViewModel : ObservableObject
 
         _appState.DataUpdated += () => MainThread.BeginInvokeOnMainThread(async () => await LoadAsync());
         _appState.ProfileChanged += () => MainThread.BeginInvokeOnMainThread(async () => await LoadAsync());
+        LocalizedStrings.Current.PropertyChanged += (_, _) => MainThread.BeginInvokeOnMainThread(async () => await LoadAsync());
     }
 
     public ProgressChartDrawable ProgressDrawable { get; }
@@ -98,14 +99,14 @@ public partial class StatsViewModel : ObservableObject
         AvgDPrimeText = stats.TotalSessions > 0 ? stats.AvgDPrimeLast7Days.ToString("F2") : "—";
         AvgAccuracyText = stats.TotalSessions > 0 ? stats.AvgAccuracyLast7Days.ToString("P0") : "—";
         LongestStreakText = $"{stats.Streak.LongestStreakDays} d";
-        TotalSessionsText = stats.TotalSessions.ToString();
+        TotalSessionsText = L.Format("StatsTotalsFormat", stats.TotalSessions);
 
         var lures = stats.OverallLureResistance;
         HasOverallLureMetrics = lures is { HasLures: true };
         if (lures is { HasLures: true, ResistanceRate: { } rate })
         {
             OverallLureRateText = rate.ToString("P0");
-            OverallLureDetailText = $"{lures.LuresResisted} de {lures.TotalLuresPresented} trampas N±1 resistidas · {lures.LureFalseAlarms} FA";
+            OverallLureDetailText = L.Format("StatsGlobalLureDetailFormat", lures.LuresResisted, lures.TotalLuresPresented, lures.LureFalseAlarms);
         }
         else
         {
@@ -121,7 +122,7 @@ public partial class StatsViewModel : ObservableObject
 
         var unlockedSet = stats.UnlockedAchievements.Select(a => a.Key).ToHashSet(StringComparer.Ordinal);
         Achievements.Clear();
-        foreach (var def in AchievementEvaluator.Catalog)
+        foreach (var def in AchievementEvaluator.GetLocalizedCatalog())
         {
             bool unlocked = unlockedSet.Contains(def.Key);
             Achievements.Add(new AchievementDisplayItem(
@@ -149,7 +150,7 @@ public partial class StatsViewModel : ObservableObject
             RecentHistory.Add(new HistoryRowDisplay(
                 SessionId: s.Id,
                 ModeAndLevel: $"{s.Mode.ToDisplayName()} · {s.NLevel}-Back{lureTag}",
-                DateLabel: local.ToString("dd MMM HH:mm"),
+                DateLabel: local.ToString("dd MMM HH:mm", L.CurrentCulture),
                 MetricsLabel: $"{s.CombinedAccuracy:P0} · d' {s.CombinedDPrime:F2}{rt}",
                 OutcomeGlyph: glyph,
                 OutcomeColor: color));
@@ -197,7 +198,7 @@ public partial class StatsViewModel : ObservableObject
 
         _lastExportedFilePath = sessionsPath;
         HasLastExportFile = true;
-        ExportStatusText = $"CSV exportado: {Path.GetFileName(sessionsPath)} y {Path.GetFileName(trialsPath)}";
+        ExportStatusText = L.Format("StatsCsvExportedFormat", Path.GetFileName(sessionsPath), Path.GetFileName(trialsPath));
     }
 
     [RelayCommand]
@@ -215,7 +216,7 @@ public partial class StatsViewModel : ObservableObject
 
         _lastExportedFilePath = jsonPath;
         HasLastExportFile = true;
-        ExportStatusText = $"Respaldo JSON guardado: {Path.GetFileName(jsonPath)}";
+        ExportStatusText = L.Format("StatsJsonExportedFormat", Path.GetFileName(jsonPath));
     }
 
     [RelayCommand]
@@ -223,7 +224,7 @@ public partial class StatsViewModel : ObservableObject
     {
         if (string.IsNullOrWhiteSpace(_lastExportedFilePath) || !File.Exists(_lastExportedFilePath))
         {
-            ExportStatusText = "Exporta primero un archivo CSV o JSON para compartirlo.";
+            ExportStatusText = L.Get("StatsShareNoFile");
             return;
         }
 
@@ -231,13 +232,13 @@ public partial class StatsViewModel : ObservableObject
         {
             await Share.Default.RequestAsync(new ShareFileRequest
             {
-                Title = "Exportación N-Back Focus",
+                Title = L.Get("StatsShareTitle"),
                 File = new ShareFile(_lastExportedFilePath)
             });
         }
         catch (Exception ex)
         {
-            ExportStatusText = $"No se pudo abrir el menú compartir ({ex.Message}). Archivo en: {_lastExportedFilePath}";
+            ExportStatusText = $"{ex.Message} ({_lastExportedFilePath})";
         }
     }
 
@@ -256,7 +257,7 @@ public partial class StatsViewModel : ObservableObject
 
             var picked = await FilePicker.Default.PickAsync(new PickOptions
             {
-                PickerTitle = "Seleccionar respaldo JSON de N-Back Focus",
+                PickerTitle = L.Get("StatsImportPickerTitle"),
                 FileTypes = jsonType
             });
 
@@ -271,11 +272,11 @@ public partial class StatsViewModel : ObservableObject
             await _appState.SetActiveProfileAsync(summary.ProfileId);
             await LoadAsync();
 
-            ExportStatusText = $"Importación completada: {summary.SessionsImported} sesiones nuevas, {summary.SessionsSkippedAsDuplicates} duplicadas omitidas, {summary.AchievementsImported} logros.";
+            ExportStatusText = L.Format("StatsImportCompletedFormat", summary.SessionsImported, summary.SessionsSkippedAsDuplicates, summary.AchievementsImported);
         }
         catch (Exception ex)
         {
-            ExportStatusText = $"Error al importar respaldo JSON: {ex.Message}";
+            ExportStatusText = L.Format("StatsImportErrorFormat", ex.Message);
         }
     }
 }

@@ -1,3 +1,4 @@
+using NBack.Core.Localization;
 using NBack.Core.Models;
 using NBack.Presentation.Abstractions;
 
@@ -177,11 +178,11 @@ public sealed class NBackBoardDrawable : IDrawable
         // Overlay de cuenta regresiva o pausa
         if (State == SessionState.Countdown && CountdownSeconds > 0)
         {
-            DrawCenterOverlay(canvas, boardRect, CountdownSeconds.ToString(), "PREPÁRATE");
+            DrawCenterOverlay(canvas, boardRect, CountdownSeconds.ToString(), LocalizedStrings.Current.Get("BoardGetReady"));
         }
         else if (State == SessionState.Paused)
         {
-            DrawCenterOverlay(canvas, boardRect, "PAUSA", "Pulsa Espacio o Reanudar");
+            DrawCenterOverlay(canvas, boardRect, LocalizedStrings.Current.Get("BoardPausedTitle"), LocalizedStrings.Current.Get("BoardPausedHint"));
         }
 
         canvas.RestoreState();

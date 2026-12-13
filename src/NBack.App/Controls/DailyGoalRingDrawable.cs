@@ -1,3 +1,5 @@
+using NBack.Core.Localization;
+
 namespace NBack.App.Controls;
 
 /// <summary>
@@ -77,7 +79,7 @@ public sealed class DailyGoalRingDrawable : IDrawable
         canvas.FontColor = IsDarkTheme ? Color.FromArgb("#94A3B8") : Color.FromArgb("#475569");
         canvas.FontSize = MathF.Max(9.5f, size * 0.11f);
         canvas.DrawString(
-            progress >= 1.0 ? "META ✓" : "HOY",
+            progress >= 1.0 ? LocalizedStrings.Current.Get("GoalRingGoalMet") : LocalizedStrings.Current.Get("GoalRingToday"),
             cx - radius, cy + size * 0.06f,
             radius * 2f, size * 0.18f,
             HorizontalAlignment.Center, VerticalAlignment.Center);

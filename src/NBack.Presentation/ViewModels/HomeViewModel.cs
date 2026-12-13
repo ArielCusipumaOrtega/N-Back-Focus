@@ -117,12 +117,14 @@ public partial class HomeViewModel : ObservableObject
     private void RaiseLocalizedComputedProperties()
     {
         OnPropertyChanged(nameof(GreetingText));
+        OnPropertyChanged(nameof(ModeTitle));
         OnPropertyChanged(nameof(RecordBadgeText));
         OnPropertyChanged(nameof(StartButtonText));
         OnPropertyChanged(nameof(GuidedWorkoutButtonText));
         OnPropertyChanged(nameof(DailyGoalSummary));
         OnPropertyChanged(nameof(StreakSummaryText));
         OnPropertyChanged(nameof(PresetDescription));
+        GoalRingUpdated?.Invoke(BlocksToday, DailyGoalBlocks, _devicePlatform.IsDarkTheme);
     }
 
     public async Task LoadAsync()

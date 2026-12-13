@@ -42,21 +42,54 @@ public partial class SettingsViewModel : ObservableObject
         AudioKey = "L";
         ArithmeticKey = "M";
         StatusMessage = string.Empty;
+
+        RebuildAudioPackNames();
+        LocalizedStrings.Current.PropertyChanged += (_, _) => RaiseLocalizedProperties();
     }
 
     public LocalizedStrings L => LocalizedStrings.Current;
     public ObservableCollection<UserProfile> Profiles { get; } = [];
-    public IReadOnlyList<string> AudioPackNames { get; } =
-    [
-        "Letras (Español: C, H, K, L, Q, R, S, T)",
-        "Letras (Inglés — Estándar Jaeggi)",
-        "Números (1 – 8)",
-        "Tonos Musicales (Síntesis PCM)"
-    ];
+    public ObservableCollection<string> AudioPackNames { get; } = [];
 
     public IReadOnlyList<string> ThemeOptions { get; } = ["Dark", "Light", "System"];
-    public IReadOnlyList<string> LanguageOptions { get; } = ["Español (es)", "English (en)", "Sistema (Auto)"];
+    public IReadOnlyList<string> LanguageOptions { get; } = ["Español (es)", "English (en)", "System (Auto)"];
     private static readonly string[] LanguageCodes = ["es", "en", "system"];
+
+    public string DailyGoalLabel => L.Format("SettingsDailyGoalFormat", DailyGoalBlocks);
+    public string VolumeLabel => L.Format("SettingsVolumeFormat", AudioVolume);
+    public string BaseTrialsLabel => L.Format("SettingsBaseTrialsFormat", BaseTrials);
+    public string StimulusMsLabel => L.Format("SettingsStimulusMsFormat", StimulusDurationMs);
+    public string IsiMsLabel => L.Format("SettingsIsiMsFormat", InterStimulusMs);
+    public string LureRateLabel => L.Format("SettingsLureRateFormat", LureRatePercent);
+
+    partial void OnDailyGoalBlocksChanged(int value) => OnPropertyChanged(nameof(DailyGoalLabel));
+    partial void OnAudioVolumeChanged(double value) => OnPropertyChanged(nameof(VolumeLabel));
+    partial void OnBaseTrialsChanged(int value) => OnPropertyChanged(nameof(BaseTrialsLabel));
+    partial void OnStimulusDurationMsChanged(int value) => OnPropertyChanged(nameof(StimulusMsLabel));
+    partial void OnInterStimulusMsChanged(int value) => OnPropertyChanged(nameof(IsiMsLabel));
+    partial void OnLureRatePercentChanged(int value) => OnPropertyChanged(nameof(LureRateLabel));
+
+    private void RebuildAudioPackNames()
+    {
+        int prev = SelectedAudioPackIndex;
+        AudioPackNames.Clear();
+        AudioPackNames.Add(L.Get("SettingsAudioPackLettersEs"));
+        AudioPackNames.Add(L.Get("SettingsAudioPackLettersEn"));
+        AudioPackNames.Add(L.Get("SettingsAudioPackNumbers"));
+        AudioPackNames.Add(L.Get("SettingsAudioPackTones"));
+        SelectedAudioPackIndex = Math.Clamp(prev, 0, AudioPackNames.Count - 1);
+    }
+
+    private void RaiseLocalizedProperties()
+    {
+        RebuildAudioPackNames();
+        OnPropertyChanged(nameof(DailyGoalLabel));
+        OnPropertyChanged(nameof(VolumeLabel));
+        OnPropertyChanged(nameof(BaseTrialsLabel));
+        OnPropertyChanged(nameof(StimulusMsLabel));
+        OnPropertyChanged(nameof(IsiMsLabel));
+        OnPropertyChanged(nameof(LureRateLabel));
+    }
 
     [ObservableProperty] public partial UserProfile? SelectedProfile { get; set; }
     [ObservableProperty] public partial string NewProfileName { get; set; }
@@ -162,7 +195,7 @@ public partial class SettingsViewModel : ObservableObject
             _isLoading = true;
             BindFromProfile(_appState.ActiveProfile);
             _isLoading = false;
-            StatusMessage = $"Perfil activo: {_appState.ActiveProfile.DisplayName}";
+            StatusMessage = L.Format("SettingsActiveProfileFormat", _appState.ActiveProfile.DisplayName);
         }
     }
 

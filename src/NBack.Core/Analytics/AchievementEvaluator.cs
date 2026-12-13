@@ -1,3 +1,4 @@
+using NBack.Core.Localization;
 using NBack.Core.Models;
 
 namespace NBack.Core.Analytics;
@@ -27,6 +28,16 @@ public static class AchievementEvaluator
         new("arithmetic_master", "Cálculo en Vuelo", "Supera un bloque de Dual + Aritmética con ≥ 75% de precisión.", "∑"),
         new("speed_demon", "Reflejo Relámpago", "Domina Auto-Velocidad por debajo de 1.8 s de pausa con ≥ 85%.", "⚡")
     ];
+
+    public static IReadOnlyList<AchievementDefinition> GetLocalizedCatalog()
+    {
+        var loc = LocalizedStrings.Current;
+        return Catalog.Select(a => a with
+        {
+            Title = loc.Get($"Ach_{a.Key}_Title"),
+            Description = loc.Get($"Ach_{a.Key}_Desc")
+        }).ToList();
+    }
 
     public static IReadOnlyList<string> EvaluateNewlyUnlocked(
         AchievementContext ctx,
