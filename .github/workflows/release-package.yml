@@ -1,0 +1,114 @@
+name: Release Packaging — Windows MSIX & Android APK/AAB
+
+on:
+  push:
+    tags:
+      - 'v*.*.*'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Versión de empaquetado (ej. 1.0.0)'
+        required: false
+        default: '1.0.0'
+
+jobs:
+  package-windows-msix:
+    name: Package Windows MSIX
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Install MAUI Windows Workload
+        run: dotnet workload install maui-windows
+
+      - name: Publish MSIX Package (win10-x64)
+        shell: pwsh
+        env:
+          MSIX_CERT_BASE64: ${{ secrets.MSIX_CERT_BASE64 }}
+          MSIX_CERT_PASSWORD: ${{ secrets.MSIX_CERT_PASSWORD }}
+        run: |
+          $extraArgs = @(
+            "-f", "net10.0-windows10.0.19041.0",
+            "-c", "Release",
+            "-p:RuntimeIdentifierOverride=win-x64",
+            "-p:WindowsPackageType=MSIX",
+            "-p:GenerateAppxPackageOnBuild=true",
+            "-p:AppxBundle=Never",
+            "-p:UapAppxPackageBuildMode=SideloadOnly",
+            "-p:AppxPackageDir=$(Join-Path $PWD 'artifacts/windows-msix')\"
+          )
+          if (-not [string]::IsNullOrWhiteSpace($env:MSIX_CERT_BASE64)) {
+            $certPath = Join-Path $env:RUNNER_TEMP "signing.pfx"
+            [IO.File]::WriteAllBytes($certPath, [Convert]::FromBase64String($env:MSIX_CERT_BASE64))
+            $extraArgs += "-p:AppxPackageSigningEnabled=true"
+            $extraArgs += "-p:PackageCertificateKeyFile=$certPath"
+            $extraArgs += "-p:PackageCertificatePassword=$env:MSIX_CERT_PASSWORD"
+          } else {
+            $extraArgs += "-p:AppxPackageSigningEnabled=false"
+          }
+          dotnet publish src/NBack.App/NBack.App.csproj @extraArgs
+
+      - name: Upload Windows MSIX Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: NBackFocus-Windows-MSIX
+          path: artifacts/windows-msix/**
+
+  package-android:
+    name: Package Android APK & AAB
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Install Android Workload
+        run: dotnet workload install android
+
+      - name: Publish Android APK and AAB
+        shell: bash
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASS }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASS: ${{ secrets.ANDROID_KEY_PASS }}
+        run: |
+          SIGN_ARGS=""
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
+            echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.keystore"
+            SIGN_ARGS="-p:AndroidKeyStore=true -p:AndroidSigningKeyStore=$RUNNER_TEMP/release.keystore -p:AndroidSigningKeyAlias=$ANDROID_KEY_ALIAS -p:AndroidSigningKeyPass=$ANDROID_KEY_PASS -p:AndroidSigningStorePass=$ANDROID_KEYSTORE_PASS"
+          fi
+
+          dotnet publish src/NBack.App/NBack.App.csproj \
+            -f net10.0-android \
+            -c Release \
+            -p:EnableMobileTargets=true \
+            -p:AndroidPackageFormat=apk \
+            -o artifacts/android-apk \
+            $SIGN_ARGS
+
+          dotnet publish src/NBack.App/NBack.App.csproj \
+            -f net10.0-android \
+            -c Release \
+            -p:EnableMobileTargets=true \
+            -p:AndroidPackageFormat=aab \
+            -o artifacts/android-aab \
+            $SIGN_ARGS
+
+      - name: Upload Android APK & AAB Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: NBackFocus-Android-Packages
+          path: |
+            artifacts/android-apk/*.apk
+            artifacts/android-aab/*.aab
