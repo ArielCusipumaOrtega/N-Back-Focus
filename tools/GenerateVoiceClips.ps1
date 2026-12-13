@@ -13,10 +13,13 @@ $ErrorActionPreference = "Stop"
 Add-Type -AssemblyName System.Speech
 
 function Trim-WavSilence {
-    param([string]$FilePath, [int]$Threshold = 450)
+    param([string]$FilePath, [int]$Threshold = 150)
 
     $bytes = [System.IO.File]::ReadAllBytes($FilePath)
     if ($bytes.Length -le 44) { return }
+
+    $sampleRate = [BitConverter]::ToInt32($bytes, 24)
+    if ($sampleRate -le 0) { $sampleRate = 22050 }
 
     # Buscar chunk "data"
     $pos = 12
@@ -35,16 +38,19 @@ function Trim-WavSilence {
     if ($dataOffset -lt 0 -or $dataSize -lt 4) { return }
 
     $sampleCount = [int]($dataSize / 2)
+    $leadPad = [int]($sampleRate * 0.040)  # 40 ms antes de la primera consonante
+    $tailPad = [int]($sampleRate * 0.080)  # 80 ms después del final
+
     $first = 0
     for ($i = 0; $i -lt $sampleCount; $i++) {
         $sample = [Math]::Abs([int][BitConverter]::ToInt16($bytes, $dataOffset + $i * 2))
-        if ($sample -gt $Threshold) { $first = [Math]::Max(0, $i - 350); break }
+        if ($sample -gt $Threshold) { $first = [Math]::Max(0, $i - $leadPad); break }
     }
 
     $last = $sampleCount - 1
     for ($i = $sampleCount - 1; $i -ge $first; $i--) {
         $sample = [Math]::Abs([int][BitConverter]::ToInt16($bytes, $dataOffset + $i * 2))
-        if ($sample -gt $Threshold) { $last = [Math]::Min($sampleCount - 1, $i + 800); break }
+        if ($sample -gt $Threshold) { $last = [Math]::Min($sampleCount - 1, $i + $tailPad); break }
     }
 
     $trimmedCount = $last - $first + 1
@@ -116,7 +122,7 @@ function Generate-Pack {
     $synth = New-Object System.Speech.Synthesis.SpeechSynthesizer
     try {
         $voiceName = Select-VoiceByCulture -Synth $synth -CulturePrefix $CulturePrefix
-        $synth.Rate = 1
+        $synth.Rate = 0
         $synth.Volume = 100
         Write-Host "Generando pack '$FolderName' con voz: $voiceName"
 
@@ -133,9 +139,9 @@ function Generate-Pack {
     }
 }
 
-# 8 consonantes estándar Jaeggi (fonéticamente claras en español e inglés)
-Generate-Pack -FolderName "letters_es" -CulturePrefix "es" -Prompts @("Ce", "Hache", "Ka", "Ele", "Cu", "Erre", "Ese", "Te")
+# 8 consonantes estándar Jaeggi (con tilde/punto en español para evitar abreviaturas SAPI como "Cu" -> "siu")
+Generate-Pack -FolderName "letters_es" -CulturePrefix "es" -Prompts @("Cé.", "Hache.", "Ká.", "Ele.", "Cú.", "Erre.", "Ese.", "Té.")
 Generate-Pack -FolderName "letters_en" -CulturePrefix "en" -Prompts @("C", "H", "K", "L", "Q", "R", "S", "T")
-Generate-Pack -FolderName "numbers"    -CulturePrefix "es" -Prompts @("Uno", "Dos", "Tres", "Cuatro", "Cinco", "Seis", "Siete", "Ocho")
+Generate-Pack -FolderName "numbers"    -CulturePrefix "es" -Prompts @("Uno.", "Dos.", "Tres.", "Cuatro.", "Cinco.", "Seis.", "Siete.", "Ocho.")
 
 Write-Host "Clips de voz generados correctamente en $OutputRoot"

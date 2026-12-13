@@ -22,12 +22,13 @@ public sealed class MauiUiDispatcher : IUiDispatcher
 
     public IFrameLoop CreateFrameLoop(TimeSpan interval, Action tick)
     {
-        var dispatcher = Application.Current?.Dispatcher
-            ?? Dispatcher.GetForCurrentThread()
+        var dispatcher = Dispatcher.GetForCurrentThread()
+            ?? Application.Current?.Dispatcher
             ?? throw new InvalidOperationException("No se encontró un IDispatcher activo en el hilo de UI.");
 
         var timer = dispatcher.CreateTimer();
         timer.Interval = interval;
+        timer.IsRepeating = true;
         return new MauiTimerFrameLoop(timer, tick);
     }
 
